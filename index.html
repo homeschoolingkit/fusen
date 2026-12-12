@@ -68,8 +68,8 @@ select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid va
 const $=id=>document.getElementById(id),key=d=>d.toLocaleDateString('sv');
 const PAL=['#f9c9a3','#a9dbe0','#e2edad','#c3e6c9','#f6e7a6','#f4b6c2','#d4c1ec','#cfd8dc'],LEG={c0:'#f9c9a3',c1:'#a9dbe0',c2:'#e2edad',c3:'#c3e6c9',c4:'#f6e7a6'},MAP={'工作':'c0','Udemy':'c1','映画':'c3','外出':'c2','タイピング':'c1','お絵描き':'c0','Unity':'c0','Blender':'c0','Simply Piano':'c3','英語':'c4','マイクラEdu':'c1','書道':'c4'};
 let S={pool:Object.keys(MAP).map(t=>({t,col:LEG[MAP[t]]})),days:{}},ref=null,ready=false,erasing=false,cur=PAL[0],justDragged=false,queue=Promise.resolve(),wk=0,selDay=null;
-const col=o=>o.col||LEG[o.cat||'c'+(o.c||0)]||PAL[0],fg=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150?'#222':'#fff'};
-function fix(){S.pool.forEach(p=>{p.id=p.id||uid();p.col=p.col||LEG[p.cat||MAP[p.t]||'c'+((p.c||0)%5)]||PAL[0]});S.look=S.look||{sc:0,wp:0,dk:0}}
+const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v),col=o=>{if(hex(o.col))return o.col;const k=o.cat||'c'+(o.c||0),c=(S.cats||[]).find(c=>c.id===k);return c&&hex(c.c)?c.c:LEG[k]||PAL[0]},fg=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150?'#222':'#fff'};
+function fix(){S.pool.forEach(p=>{p.id=p.id||uid();p.cat=p.cat||MAP[p.t]||'c'+((p.c||0)%5);p.col=col(p)});Object.values(S.days).forEach(d=>(d.items||[]).forEach(x=>{x.id=x.id||uid();x.col=col(x)}));S.look=S.look||{sc:0,wp:0,dk:0}}
 const day=()=>S.days[key(new Date())]||(S.days[key(new Date())]={items:[],locked:false});
 function save(){const j=JSON.stringify(S);try{localStorage.setItem('fusen',j)}catch(e){}
 if(ref)queue=queue.then(()=>ref.set(JSON.parse(j))).catch(()=>{$('msg').textContent='保存できませんでした。通信を確かめてね。'})}
