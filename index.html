@@ -24,28 +24,33 @@ dialog path{fill:none;stroke:#d9483b;stroke-width:5;stroke-linecap:round;stroke-
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 body{min-height:100vh;background:repeating-linear-gradient(3deg,#0000 0 22px,#0000000d 22px 24px),#b98a5e}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-color:#4a3528}}:root[data-theme=dark] body{background-color:#4a3528}
-.wall{margin:-12px -12px 10px;padding:16px 28px 0;background:#d9d3c7;border-bottom:14px solid #8a603d;box-shadow:0 5px 8px #0004}
+.wall{margin:-12px -12px 10px;padding:16px 28px 0;background:var(--wp,#d9d3c7);border-bottom:14px solid #8a603d;box-shadow:0 5px 8px #0004}
 .win{display:block;width:100%;max-width:520px;margin:auto;height:auto}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background:#5d5952}}:root[data-theme=dark] .wall{background:#5d5952}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background:linear-gradient(#0008,#0008),var(--wp,#d9d3c7)}}:root[data-theme=dark] .wall{background:linear-gradient(#0008,#0008),var(--wp,#d9d3c7)}
 h1,h2{color:#fff;text-shadow:0 1px 4px #000a}#msg{background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:6px}
 #pool{max-height:38vh;overflow-y:auto;padding:6px 4px}
+.lc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0}[hidden]{display:none!important}
+#start{font-size:20px;font-weight:bold;padding:12px 24px;box-shadow:0 4px 0 #0006}
+select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px}.lb{color:#fff;text-shadow:0 1px 4px #000a}
 </style></head><body><main>
 <div class="wall"><svg class="win" id="win" viewBox="0 0 320 180" role="img" aria-label="窓の外の景色">
 <rect x="30" y="8" width="260" height="150" id="sky"/>
 <g id="stars" fill="#fff"><circle cx="60" cy="30" r="1.5"/><circle cx="110" cy="52" r="1.5"/><circle cx="185" cy="24" r="1.5"/><circle cx="265" cy="58" r="1.5"/></g>
 <circle id="sun" r="13"/>
-<path d="M30 130L80 75l30 30 45-50 50 55 35-30 50 48v30H30z" fill="#5f7896"/><path d="M68 88l12-13 12 12-12-3zM140 72l15-17 16 18-16-5zM227 92l13-12 15 14-15-3z" fill="#fff"/>
+<g id="s0"><path d="M30 130L80 75l30 30 45-50 50 55 35-30 50 48v30H30z" fill="#5f7896"/><path d="M68 88l12-13 12 12-12-3zM140 72l15-17 16 18-16-5zM227 92l13-12 15 14-15-3z" fill="#fff"/>
 <path d="M30 135q70-18 140 0t120-5v28H30z" fill="#5d8a5f"/>
-<path d="M70 142v-14l12-10 12 10v14zM215 145v-16l14-11 14 11v16z" fill="#a5574a"/><path id="lamp" d="M78 131h8v7h-8zM225 132h8v7h-8z"/>
+<path d="M70 142v-14l12-10 12 10v14zM215 145v-16l14-11 14 11v16z" fill="#a5574a"/><path class="lit" d="M78 131h8v7h-8zM225 132h8v7h-8z"/></g><g id="s1" style="display:none"><rect x="30" y="105" width="260" height="53" fill="#3f86b8"/><path d="M30 105h260" stroke="#ffffff66"/><path d="M30 130q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#ffffff88" stroke-width="2"/><path d="M211 78v25h17z" fill="#fff"/><path d="M203 105h32l-6 7h-20z" fill="#a5574a"/><path d="M30 150q80-12 260 0v8H30z" fill="#e9d6a5"/></g><g id="s2" style="display:none"><rect x="40" y="80" width="36" height="78" fill="#6b7785"/><rect x="82" y="100" width="30" height="58" fill="#7a8794"/><rect x="118" y="60" width="40" height="98" fill="#5d6a78"/><rect x="164" y="95" width="34" height="63" fill="#7a8794"/><rect x="204" y="75" width="38" height="83" fill="#66727f"/><rect x="246" y="105" width="40" height="53" fill="#6b7785"/><g><rect class="lit" x="46" y="88" width="6" height="8"/><rect class="lit" x="46" y="102" width="6" height="8"/><rect class="lit" x="46" y="116" width="6" height="8"/><rect class="lit" x="46" y="130" width="6" height="8"/><rect class="lit" x="57" y="88" width="6" height="8"/><rect class="lit" x="57" y="102" width="6" height="8"/><rect class="lit" x="57" y="116" width="6" height="8"/><rect class="lit" x="57" y="130" width="6" height="8"/><rect class="lit" x="88" y="108" width="6" height="8"/><rect class="lit" x="88" y="122" width="6" height="8"/><rect class="lit" x="88" y="136" width="6" height="8"/><rect class="lit" x="99" y="108" width="6" height="8"/><rect class="lit" x="99" y="122" width="6" height="8"/><rect class="lit" x="99" y="136" width="6" height="8"/><rect class="lit" x="124" y="68" width="6" height="8"/><rect class="lit" x="124" y="82" width="6" height="8"/><rect class="lit" x="124" y="96" width="6" height="8"/><rect class="lit" x="124" y="110" width="6" height="8"/><rect class="lit" x="124" y="124" width="6" height="8"/><rect class="lit" x="124" y="138" width="6" height="8"/><rect class="lit" x="135" y="68" width="6" height="8"/><rect class="lit" x="135" y="82" width="6" height="8"/><rect class="lit" x="135" y="96" width="6" height="8"/><rect class="lit" x="135" y="110" width="6" height="8"/><rect class="lit" x="135" y="124" width="6" height="8"/><rect class="lit" x="135" y="138" width="6" height="8"/><rect class="lit" x="146" y="68" width="6" height="8"/><rect class="lit" x="146" y="82" width="6" height="8"/><rect class="lit" x="146" y="96" width="6" height="8"/><rect class="lit" x="146" y="110" width="6" height="8"/><rect class="lit" x="146" y="124" width="6" height="8"/><rect class="lit" x="146" y="138" width="6" height="8"/><rect class="lit" x="170" y="103" width="6" height="8"/><rect class="lit" x="170" y="117" width="6" height="8"/><rect class="lit" x="170" y="131" width="6" height="8"/><rect class="lit" x="181" y="103" width="6" height="8"/><rect class="lit" x="181" y="117" width="6" height="8"/><rect class="lit" x="181" y="131" width="6" height="8"/><rect class="lit" x="210" y="83" width="6" height="8"/><rect class="lit" x="210" y="97" width="6" height="8"/><rect class="lit" x="210" y="111" width="6" height="8"/><rect class="lit" x="210" y="125" width="6" height="8"/><rect class="lit" x="210" y="139" width="6" height="8"/><rect class="lit" x="221" y="83" width="6" height="8"/><rect class="lit" x="221" y="97" width="6" height="8"/><rect class="lit" x="221" y="111" width="6" height="8"/><rect class="lit" x="221" y="125" width="6" height="8"/><rect class="lit" x="221" y="139" width="6" height="8"/><rect class="lit" x="252" y="113" width="6" height="8"/><rect class="lit" x="252" y="127" width="6" height="8"/><rect class="lit" x="252" y="141" width="6" height="8"/><rect class="lit" x="263" y="113" width="6" height="8"/><rect class="lit" x="263" y="127" width="6" height="8"/><rect class="lit" x="263" y="141" width="6" height="8"/><rect class="lit" x="274" y="113" width="6" height="8"/><rect class="lit" x="274" y="127" width="6" height="8"/><rect class="lit" x="274" y="141" width="6" height="8"/></g></g><g id="s3" style="display:none"><path d="M30 140q80-12 260 0v18H30z" fill="#4f7d4f"/><path d="M39 144l16-50l16 50z" fill="#2f6b3f"/><path d="M52 144h6v8h-6z" fill="#6b4a30"/><path d="M79 144l16-62l16 62z" fill="#2f6b3f"/><path d="M92 144h6v8h-6z" fill="#6b4a30"/><path d="M119 144l16-46l16 46z" fill="#2f6b3f"/><path d="M132 144h6v8h-6z" fill="#6b4a30"/><path d="M164 144l16-60l16 60z" fill="#2f6b3f"/><path d="M177 144h6v8h-6z" fill="#6b4a30"/><path d="M209 144l16-52l16 52z" fill="#2f6b3f"/><path d="M222 144h6v8h-6z" fill="#6b4a30"/><path d="M249 144l16-64l16 64z" fill="#2f6b3f"/><path d="M262 144h6v8h-6z" fill="#6b4a30"/></g>
 <path d="M30 8h260v150H30zM160 8v150M30 83h260" fill="none" stroke="#fffdf7" stroke-width="7"/>
 <path d="M12 4h48Q56 90 22 158H12zM308 4h-48q4 86 38 154h10z" fill="#c8695a"/>
 <path d="M8 4h304" stroke="#6b4a30" stroke-width="5"/><path d="M18 158h284v12H18z" fill="#fffdf7"/>
 </svg></div>
+<div class="row" style="margin:6px 0"><label class="lb">窓の景色 <select id="sc"><option value="0">山</option><option value="1">海</option><option value="2">まち</option><option value="3">森</option></select></label><label class="lb">壁紙 <select id="wp"><option value="0">ベージュ</option><option value="1">ミントのしま</option><option value="2">ブルー</option><option value="3">むらさきのドット</option><option value="4">クリーム</option></select></label></div>
 <h1>ふせん手帳</h1><p id="msg">手帳を開いています…</p>
 <div class="week" id="week"></div>
-<h2>今日のページ</h2><div class="row" style="margin-bottom:8px"><button class="go" id="start">これで今日をはじめる</button><button id="redo">決め直す</button></div>
+<h2>今日のページ</h2><div class="row" style="margin-bottom:8px"><button id="redo">決め直す</button></div>
 <div class="page"><div class="row" id="today"></div></div>
-<section id="desk"><h2>机の上の付箋（タップで貼る）</h2><form class="row" id="add" style="margin-bottom:8px"><input id="text" maxlength="20" placeholder="新しい付箋に書く" aria-label="付箋に書くこと"><button>書く</button><button type="button" id="erase">はがす</button></form>
+<section id="logs"><h2>きょうの記録</h2><div class="row" style="margin-bottom:6px"><button id="newlog">＋ ふせんにないできごとを書く</button></div><form class="row" id="nf" hidden><input id="nt" maxlength="40" placeholder="たとえば：公園で虫を観察した" aria-label="できごと"><button>残す</button></form><div id="loglist"></div><h2>ふり返り</h2><div id="hist"></div></section>
+<section id="desk"><h2>タップで貼る</h2><form class="row" id="add" style="margin-bottom:8px"><input id="text" maxlength="20" placeholder="新しい付箋に書く" aria-label="付箋に書くこと"><button>書く</button><button type="button" id="erase">はがす</button><button type="button" class="go" id="start">これで今日をはじめる</button></form>
 <div class="row" id="pool"></div></section>
 <h2>記録のバックアップ</h2><p>端末を替える時や、念のためのコピーに。</p><div class="row"><button id="bk">書き出す</button><button id="ld">読み込む</button></div>
 <dialog id="box"><p id="bt"></p><textarea id="ta" rows="8" style="width:80vw;max-width:520px"></textarea><div class="row" style="justify-content:center;margin-top:8px"><button class="go" id="ok">OK</button><button id="no">閉じる</button></div></dialog>
@@ -60,31 +65,49 @@ function note(t,c,fn){const b=document.createElement('button');b.className='note
 function draw(){const d=day(),left=d.items.filter(x=>!x.done).length;
 $('today').replaceChildren(...d.items.map((x,i)=>{const n=note((x.done?'✓ ':'')+x.t,x.c,el=>{
 if(!d.locked){d.items.splice(i,1);save();draw()}
-else if(x.done){x.done=false;d.cleared=false;save();draw()}
-else{el.classList.add('peel');el.disabled=true;setTimeout(()=>{x.done=true;const all=d.items.every(y=>y.done);if(all&&!d.cleared){d.cleared=true;party(d.items.length)}save();draw()},450)}});
+else if(x.done){x.done=false;rmLog(x);d.cleared=false;save();draw()}
+else{el.classList.add('peel');el.disabled=true;setTimeout(()=>{x.done=true;addLog(x);const all=d.items.every(y=>y.done);if(all&&!d.cleared){d.cleared=true;party(d.items.length)}save();draw()},450)}});
 if(x.done)n.className='note done';return n}));
 if(!d.items.length)$('today').textContent='下の付箋を貼って、今日のページを作ろう';
-$('msg').textContent=!d.locked?'今日やることを選んでね（6個くらい）':left?'終わったら付箋を剥がそう。あと'+left+'枚':'今日は全部できました';
-$('start').hidden=d.locked;$('start').disabled=!d.items.length;$('redo').hidden=!d.locked;$('desk').hidden=d.locked;
-$('pool').replaceChildren(...S.pool.map((p,i)=>note(p.t,p.c,()=>{if(erasing)S.pool.splice(i,1);else d.items.push({t:p.t,c:p.c,done:false});save();draw()})));
+$('msg').textContent=!d.locked?'今日やることを選んでね':left?'終わったら付箋を剥がそう。あと'+left+'枚':'今日は全部できました';
+$('start').hidden=d.locked;$('start').disabled=!d.items.length;$('redo').hidden=!d.locked;$('desk').hidden=d.locked;drawLog();look();
+$('pool').replaceChildren(...S.pool.map((p,i)=>note(p.t,p.c,()=>{if(erasing)S.pool.splice(i,1);else d.items.push({id:uid(),t:p.t,c:p.c,done:false});save();draw()})));
 const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
 $('week').replaceChildren(...[...'月火水木金土日'].map((w,i)=>{const a=new Date(mon);a.setDate(mon.getDate()+i);const r=S.days[key(a)],e=document.createElement('div');if(key(a)===key(now))e.className='t';
 const n=r?r.items.filter(x=>x.done).length:0;e.innerText=w+' '+a.getDate()+'\n'+(r&&r.cleared?'💮':n?n+'枚':'');e.title=r?r.items.filter(x=>x.done).map(x=>x.t).join('、'):'';e.onclick=()=>{if(e.title)$('msg').textContent=w+'曜にできたこと：'+e.title};return e}))}
 function party(n){$('praise').textContent='朝決めた'+n+'個、ぜんぶ自分の力で剥がしました。決めたことをやり切るの、かっこいい。';$('party').showModal();
 for(let i=0;i<70;i++){const k=document.createElement('i');k.className='k c'+i%5;k.style.left=Math.random()*100+'vw';k.style.animationDelay=Math.random()+'s';$('party').append(k);setTimeout(()=>k.remove(),3800)}
 try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.16;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.7)})}catch(e){}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),L=()=>S.log||(S.log=[]);
+function addLog(x){x.id=x.id||uid();if(!L().some(l=>l.id===x.id))L().push({id:x.id,d:key(new Date()),t:x.t,src:'fusen',mood:'',note:''})}
+function rmLog(x){const i=L().findIndex(l=>l.id===x.id);if(i>=0&&!L()[i].note&&!L()[i].mood)L().splice(i,1)}
+function drawLog(){const k=key(new Date()),mo={good:'😆',ok:'🙂',hard:'😣'},nm={good:'たのしい',ok:'ふつう',hard:'むずかしい'};
+const el=(t,p,...c)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...c);return e};
+const td=L().filter(l=>l.d===k);
+$('loglist').replaceChildren(...(td.length?td.map(l=>{
+const ta=el('textarea',{rows:2,value:l.note,placeholder:'ひと言（なにを作った？なにが分かった？）'});ta.style.cssText='width:100%;margin-top:6px';ta.onchange=()=>{l.note=ta.value;save()};
+const row=el('div',{className:'row'},...['good','ok','hard'].map(m=>{const b=el('button',{type:'button',textContent:mo[m]+' '+nm[m]});if(l.mood===m)b.className='go';b.onclick=()=>{l.mood=l.mood===m?'':m;save();drawLog()};return b}));
+if(l.src==='free'){const x=el('button',{type:'button',textContent:'消す'});x.onclick=()=>{L().splice(L().indexOf(l),1);save();drawLog()};row.append(x)}
+return el('div',{className:'lc'},el('b',{textContent:(l.src==='free'?'✎ ':'')+l.t}),row,ta)}):[el('p',{textContent:'付箋を剥がすと、ここに記録されるよ。'})]));
+const days={};L().filter(l=>l.d!==k).forEach(l=>(days[l.d]=days[l.d]||[]).push(l));
+$('hist').replaceChildren(...Object.keys(days).sort().reverse().slice(0,14).map(d=>{const dt=new Date(d+'T00:00');return el('div',{className:'lc'},el('b',{textContent:(dt.getMonth()+1)+'/'+dt.getDate()+'（'+'日月火水木金土'[dt.getDay()]+'）'}),...days[d].map(l=>el('div',{textContent:(mo[l.mood]||'・')+' '+l.t+(l.note?'：'+l.note:'')})))}))}
+$('newlog').onclick=()=>{$('nf').hidden=!$('nf').hidden;if(!$('nf').hidden)$('nt').focus()};
+$('nf').onsubmit=e=>{e.preventDefault();const t=$('nt').value.trim();if(!t||!ready)return;L().push({id:uid(),d:key(new Date()),t,src:'free',mood:'',note:''});$('nt').value='';$('nf').hidden=true;save();drawLog()};
+const WP=['#d9d3c7','repeating-linear-gradient(90deg,#0000 0 20px,#ffffff66 20px 40px),#c4dccb','#c7d9ec','radial-gradient(#ffffff99 3px,#0000 3.5px) 0 0/24px 24px,#d6c9e0','#efe0b8'];
+function look(){const o=S.look||(S.look={sc:0,wp:0});for(let i=0;i<4;i++)$('s'+i).style.display=i==o.sc?'':'none';$('win').parentNode.style.setProperty('--wp',WP[o.wp]);$('sc').value=o.sc;$('wp').value=o.wp}
+$('sc').onchange=()=>{L();S.look.sc=+$('sc').value;save();look()};$('wp').onchange=()=>{L();S.look.wp=+$('wp').value;save();look()};
 $('bk').onclick=()=>{$('bt').textContent='この文字を全部コピーして、メモなどに保存してね';$('ta').value=JSON.stringify(S);$('ok').hidden=true;$('box').showModal()};
 $('ld').onclick=()=>{$('bt').textContent='保存した文字を貼って、OKを押してね（今の記録は置き換わります）';$('ta').value='';$('ok').hidden=false;$('box').showModal()};
 $('ok').onclick=()=>{try{const o=JSON.parse($('ta').value);if(!o.pool||!o.days)throw 0;S=o;save();draw();$('box').close()}catch(e){$('bt').textContent='読み込めませんでした。文字を全部貼れているか確かめてね'}};
 $('no').onclick=()=>$('box').close();
 $('start').onclick=()=>{day().locked=true;save();draw()};
-$('redo').onclick=()=>{day().locked=false;save();draw()};
+$('redo').onclick=()=>{const d=day();d.items.forEach(rmLog);d.items=[];d.locked=false;d.cleared=false;save();draw()};
 $('add').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(!t||!ready)return;S.pool.push({t,c:S.pool.length%5});$('text').value='';save();draw()};
 $('erase').onclick=()=>{erasing=!erasing;$('erase').textContent=erasing?'はがし終わり':'はがす';$('msg').textContent=erasing?'机からはがしたい付箋をタップしてね':'今日やることを選んでね'};
 function view(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,night=h<6||h>=17,p=night?((h+7)%24)/13:(h-6)/11;
 $('sky').style.fill=night?'#1f2d52':h<9?'#f9d9bd':h<15?'#8fcaf0':'#f6a873';
 $('sun').setAttribute('cx',50+220*p);$('sun').setAttribute('cy',70-45*Math.sin(Math.PI*p));
-$('sun').style.fill=night?'#f3efc8':'#ffd23f';$('stars').style.display=night?'':'none';$('lamp').style.fill=night?'#ffe27a':'#dcecf5'}
+$('sun').style.fill=night?'#f3efc8':'#ffd23f';$('stars').style.display=night?'':'none';document.querySelectorAll('#win .lit').forEach(e=>e.style.fill=night?'#ffe27a':'#dcecf5')}
 view();setInterval(view,60000);
 (()=>{try{const j=localStorage.getItem('fusen');if(j)S=JSON.parse(j)}catch(e){$('msg').textContent='記録を読み込めませんでした。'}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
