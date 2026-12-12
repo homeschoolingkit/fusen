@@ -8,7 +8,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171c22;--paper:#222a32;--ink:#e8ecef;--sub:#9ba7b2;--line:#3b4651;--accent:#8fbbe5;--on:#12202c}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#171c22;--paper:#222a32;--ink:#e8ecef;--sub:#9ba7b2;--line:#3b4651;--accent:#8fbbe5;--on:#12202c}
 *{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
-main{max-width:900px;margin:auto}h1{font-size:24px;margin:4px 0}h2{font-size:17px;margin:18px 0 8px}p{margin:6px 0;color:var(--sub)}
+main{max-width:900px;margin:auto}h1{font-size:24px;margin:4px 0}h2{font-size:17px;margin:18px 0 8px}p{margin:6px 0;color:#e8ebee;text-shadow:0 1px 3px #0009}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button,input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:9px 14px;min-height:44px}
 button{cursor:pointer}button:disabled{opacity:.4}.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-size:18px}
@@ -22,18 +22,23 @@ dialog{border:0;border-radius:12px;background:var(--paper);color:var(--ink);text
 dialog path{fill:none;stroke:#d9483b;stroke-width:5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:d 1.6s forwards}@keyframes d{to{stroke-dashoffset:0}}
 .k{position:fixed;top:0;width:10px;height:16px;pointer-events:none;animation:f 2.6s ease-in forwards}@keyframes f{to{translate:0 105vh;rotate:700deg}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
-body{min-height:100vh;background:repeating-linear-gradient(3deg,#0000 0 22px,#0000000d 22px 24px),#b98a5e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-color:#4a3528}}:root[data-theme=dark] body{background-color:#4a3528}
-.wall{margin:-12px -12px 10px;padding:16px 28px 0;background:var(--wp,#d9d3c7);border-bottom:14px solid #8a603d;box-shadow:0 5px 8px #0004}
+body{min-height:100vh;background:repeating-linear-gradient(3deg,#0000 0 22px,#0000000d 22px 24px),var(--dk,#c9a272)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:linear-gradient(#0004,#0004),repeating-linear-gradient(3deg,#0000 0 22px,#0000000d 22px 24px),var(--dk,#c9a272)}}:root[data-theme=dark] body{background:linear-gradient(#0004,#0004),repeating-linear-gradient(3deg,#0000 0 22px,#0000000d 22px 24px),var(--dk,#c9a272)}
+.wall{margin:-12px -12px 10px;padding:16px 28px 0;background:var(--wp,#d9d3c7);border-bottom:14px solid var(--dke,#a97d52);box-shadow:0 5px 8px #0004}
 .win{display:block;width:100%;max-width:520px;margin:auto;height:auto}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background:linear-gradient(#0008,#0008),var(--wp,#d9d3c7)}}:root[data-theme=dark] .wall{background:linear-gradient(#0008,#0008),var(--wp,#d9d3c7)}
-h1,h2{color:#fff;text-shadow:0 1px 4px #000a}#msg{background:var(--paper);color:var(--ink);padding:8px 12px;border-radius:6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wall{background:linear-gradient(#0003,#0003),var(--wp,#d9d3c7)}}:root[data-theme=dark] .wall{background:linear-gradient(#0003,#0003),var(--wp,#d9d3c7)}
+h1,h2,#msg{color:#fff;text-shadow:0 1px 2px #000b,0 0 8px #0008}#msg{margin:12px 0 6px;font-size:18px}dialog p{color:var(--sub);text-shadow:none}
 #pool{max-height:38vh;overflow-y:auto;padding:6px 4px}
 .lc{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0}[hidden]{display:none!important}
 #start{font-size:20px;font-weight:bold;padding:12px 24px;box-shadow:0 4px 0 #0006}
 select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px}.lb{color:#fff;text-shadow:0 1px 4px #000a}
+.wall h1{color:#7b5e4b;text-shadow:none;margin:0 0 8px;font-size:22px}
+.sw{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink);outline:2px solid var(--paper)}.ib{font-size:22px;min-width:48px}
+.edit .note{outline:2px dashed var(--ink);outline-offset:2px}.note.drag{opacity:.75;position:relative;z-index:5}
+.grp{width:100%}.gh{display:flex;align-items:center;gap:6px;color:#fff;text-shadow:0 1px 3px #000a;font-size:14px;margin:6px 0}.gh i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.week .s{outline:2px solid #fff}
 </style></head><body><main>
-<div class="wall"><svg class="win" id="win" viewBox="0 0 320 180" role="img" aria-label="窓の外の景色">
+<div class="wall"><h1>ふせん手帳</h1><svg class="win" id="win" viewBox="0 0 320 180" role="img" aria-label="窓の外の景色">
 <rect x="30" y="8" width="260" height="150" id="sky"/>
 <g id="stars" fill="#fff"><circle cx="60" cy="30" r="1.5"/><circle cx="110" cy="52" r="1.5"/><circle cx="185" cy="24" r="1.5"/><circle cx="265" cy="58" r="1.5"/></g>
 <circle id="sun" r="13"/>
@@ -44,72 +49,83 @@ select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid va
 <path d="M12 4h48Q56 90 22 158H12zM308 4h-48q4 86 38 154h10z" fill="#c8695a"/>
 <path d="M8 4h304" stroke="#6b4a30" stroke-width="5"/><path d="M18 158h284v12H18z" fill="#fffdf7"/>
 </svg></div>
-<div class="row" style="margin:6px 0"><label class="lb">窓の景色 <select id="sc"><option value="0">山</option><option value="1">海</option><option value="2">まち</option><option value="3">森</option></select></label><label class="lb">壁紙 <select id="wp"><option value="0">ベージュ</option><option value="1">ミントのしま</option><option value="2">ブルー</option><option value="3">むらさきのドット</option><option value="4">クリーム</option></select></label></div>
-<h1>ふせん手帳</h1><p id="msg">手帳を開いています…</p>
+<h2>今日のページ</h2>
+<div class="row" style="justify-content:space-between;margin-bottom:4px"><button type="button" class="ib" id="wprev" title="前の週" aria-label="前の週">◀</button><span id="wlab" class="lb"></span><button type="button" class="ib" id="wnext" title="次の週" aria-label="次の週">▶</button></div>
 <div class="week" id="week"></div>
-<h2>今日のページ</h2><div class="row" style="margin-bottom:8px"><button id="redo">決め直す</button></div>
+<p id="msg">手帳を開いています…</p><div class="row" style="margin-bottom:8px"><button id="redo">決め直す</button></div>
 <div class="page"><div class="row" id="today"></div></div>
-<section id="logs"><h2>きょうの記録</h2><div class="row" style="margin-bottom:6px"><button id="newlog">＋ ふせんにないできごとを書く</button></div><form class="row" id="nf" hidden><input id="nt" maxlength="40" placeholder="たとえば：公園で虫を観察した" aria-label="できごと"><button>残す</button></form><div id="loglist"></div><h2>ふり返り</h2><div id="hist"></div></section>
-<section id="desk"><h2>タップで貼る</h2><form class="row" id="add" style="margin-bottom:8px"><input id="text" maxlength="20" placeholder="新しい付箋に書く" aria-label="付箋に書くこと"><button>書く</button><button type="button" id="erase">はがす</button><button type="button" class="go" id="start">これで今日をはじめる</button></form>
-<div class="row" id="pool"></div></section>
-<h2>記録のバックアップ</h2><p>端末を替える時や、念のためのコピーに。</p><div class="row"><button id="bk">書き出す</button><button id="ld">読み込む</button></div>
+<div class="row" style="margin-top:8px"><p id="hint" style="margin:0;flex:1 1 15em">完了したら付箋をタップで剥がしてね</p><button type="button" class="go" id="start" style="margin-left:auto">これで今日をはじめる</button></div>
+<section id="desk"><h2>タップで貼る</h2>
+<div class="row" id="pool"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ib go" id="new" title="付箋を追加" aria-label="付箋を追加">＋</button><button type="button" class="ib" id="erase" title="付箋の編集・並び替え" aria-label="付箋の編集・並び替え">✎</button></div></section>
+
+<p style="margin-top:28px;font-size:13px"><a href="#" id="setl" style="color:#e8ebee">⚙ 設定</a></p>
+<dialog id="st"><h2 style="color:var(--ink);text-shadow:none">設定</h2><div style="display:grid;gap:12px;text-align:left"><label>窓の景色<br><select id="sc"><option value="0">山</option><option value="1">海</option><option value="2">まち</option><option value="3">森</option></select></label><label>壁紙（後ろの壁）<br><select id="wp"><option value="0">ベージュ</option><option value="1">ミントのしま</option><option value="2">ブルー</option><option value="3">むらさきのドット</option><option value="4">クリーム</option></select></label><label>机の色<br><select id="dk"><option value="0">明るい木</option><option value="1">こい木</option><option value="2">グレー</option></select></label><div><b>記録のバックアップ</b><p>記録を保存したり、ほかの端末に移したりする時に使います。</p><div class="row"><button type="button" id="bk">書き出す</button><button type="button" id="ld">読み込む</button></div></div></div><div style="margin-top:14px"><button type="button" class="go" id="stc">閉じる</button></div></dialog>
 <dialog id="box"><p id="bt"></p><textarea id="ta" rows="8" style="width:80vw;max-width:520px"></textarea><div class="row" style="justify-content:center;margin-top:8px"><button class="go" id="ok">OK</button><button id="no">閉じる</button></div></dialog>
-<dialog id="party"><svg viewBox="0 0 100 100" aria-label="はなまる"><path d="M50 50c4-6 12 3 4 8s-18-4-12-14 24-9 24 5-18 24-32 14-11-34 8-39 34 7 33 22C92 40 85 22 73 26c3-16-18-23-26-12C36 5 18 15 23 27 8 27 4 46 15 53 5 65 18 80 30 75c2 15 24 19 30 8 15 9 31-6 24-17"/></svg><b>全部やりきった！</b><p id="praise"></p><form method="dialog"><button class="go">やったね</button></form></dialog>
+<dialog id="ed"><input id="en" maxlength="20" placeholder="付箋に書く" aria-label="名前"><div class="row" id="edots" style="margin:10px 0;justify-content:center"></div><div class="row" style="justify-content:center"><button class="ib" id="edel" title="消す" aria-label="消す">🗑</button><button class="ib" id="ecl" title="閉じる" aria-label="閉じる">✕</button><button class="go ib" id="eok" title="決定" aria-label="決定">✓</button></div></dialog>
+<dialog id="party"><svg viewBox="0 0 100 100" aria-label="はなまる"><path d="M50 50c4-6 12 3 4 8s-18-4-12-14 24-9 24 5-18 24-32 14-11-34 8-39 34 7 33 22C92 40 85 22 73 26c3-16-18-23-26-12C36 5 18 15 23 27 8 27 4 46 15 53 5 65 18 80 30 75c2 15 24 19 30 8 15 9 31-6 24-17"/></svg><b>全部やりきった！</b><p id="praise"></p><button type="button" class="go" id="pok">やったね</button></dialog>
 </main><script>
 const $=id=>document.getElementById(id),key=d=>d.toLocaleDateString('sv');
-let S={pool:['工作','Udemy','映画','外出','タイピング','お絵描き','Unity','Blender','Simply Piano','英語','マイクラEdu','書道'].map((t,i)=>({t,c:i%5})),days:{}},ref=null,ready=false,erasing=false,queue=Promise.resolve();
+const PAL=['#f9c9a3','#a9dbe0','#e2edad','#c3e6c9','#f6e7a6','#f4b6c2','#d4c1ec','#cfd8dc'],LEG={c0:'#f9c9a3',c1:'#a9dbe0',c2:'#e2edad',c3:'#c3e6c9',c4:'#f6e7a6'},MAP={'工作':'c0','Udemy':'c1','映画':'c3','外出':'c2','タイピング':'c1','お絵描き':'c0','Unity':'c0','Blender':'c0','Simply Piano':'c3','英語':'c4','マイクラEdu':'c1','書道':'c4'};
+let S={pool:Object.keys(MAP).map(t=>({t,col:LEG[MAP[t]]})),days:{}},ref=null,ready=false,erasing=false,cur=PAL[0],justDragged=false,queue=Promise.resolve(),wk=0,selDay=null;
+const col=o=>o.col||LEG[o.cat||'c'+(o.c||0)]||PAL[0],fg=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150?'#222':'#fff'};
+function fix(){S.pool.forEach(p=>{p.id=p.id||uid();p.col=p.col||LEG[p.cat||MAP[p.t]||'c'+((p.c||0)%5)]||PAL[0]});S.look=S.look||{sc:0,wp:0,dk:0}}
 const day=()=>S.days[key(new Date())]||(S.days[key(new Date())]={items:[],locked:false});
 function save(){const j=JSON.stringify(S);try{localStorage.setItem('fusen',j)}catch(e){}
 if(ref)queue=queue.then(()=>ref.set(JSON.parse(j))).catch(()=>{$('msg').textContent='保存できませんでした。通信を確かめてね。'})}
-function note(t,c,fn){const b=document.createElement('button');b.className='note c'+c;b.textContent=t;b.onclick=()=>ready&&fn(b);return b}
+function note(t,c,fn){const b=document.createElement('button');b.className='note';b.textContent=t;b.style.background=c;b.style.color=fg(c);b.onclick=()=>ready&&!justDragged&&fn(b);return b}
+function sortable(box,arr,done){[...box.children].forEach((el,i)=>{el.style.touchAction='none';el.onpointerdown=e=>{if(e.button)return;const sx=e.clientX,sy=e.clientY;let drag=false;el.setPointerCapture(e.pointerId);
+const mv=v=>{if(!drag&&Math.hypot(v.clientX-sx,v.clientY-sy)>8){drag=true;el.classList.add('drag')}if(drag)el.style.transform='translate('+(v.clientX-sx)+'px,'+(v.clientY-sy)+'px)'};
+const up=v=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(!drag)return;el.style.visibility='hidden';const t=document.elementFromPoint(v.clientX,v.clientY);el.style.visibility='';el.style.transform='';el.classList.remove('drag');const o=t&&t.closest&&t.closest('.note'),to=o?[...box.children].indexOf(o):-1;if(to>=0&&to!==i){const[m]=arr.splice(i,1);arr.splice(to,0,m)}justDragged=true;setTimeout(()=>justDragged=false,60);done()};
+el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}})}
+function dots(box,get,set){box.replaceChildren(...PAL.map(c=>{const b=document.createElement('button');b.type='button';b.className='sw'+(get()===c?' on':'');b.style.background=c;b.setAttribute('aria-label','色');b.onclick=()=>{set(c);dots(box,get,set)};return b}))}
+let ep=null;function openEd(p){ep=p;$('en').value=p.t;$('edel').hidden=!!p.isNew;dots($('edots'),()=>col(p),v=>p.col=v);$('ed').showModal();if(p.isNew)$('en').focus()}
+function drawPool(d){$('desk').classList.toggle('edit',erasing);const P=$('pool');P.replaceChildren(...S.pool.map(p=>note(p.t,col(p),()=>{if(erasing)openEd(p);else{d.items.push({id:uid(),t:p.t,col:col(p),done:false});save();draw()}})));if(erasing)sortable(P,S.pool,()=>{save();draw()})}
 function draw(){const d=day(),left=d.items.filter(x=>!x.done).length;
-$('today').replaceChildren(...d.items.map((x,i)=>{const n=note((x.done?'✓ ':'')+x.t,x.c,el=>{
+$('today').replaceChildren(...d.items.map((x,i)=>{const n=note((x.done?'✓ ':'')+x.t,col(x),el=>{
 if(!d.locked){d.items.splice(i,1);save();draw()}
 else if(x.done){x.done=false;rmLog(x);d.cleared=false;save();draw()}
 else{el.classList.add('peel');el.disabled=true;setTimeout(()=>{x.done=true;addLog(x);const all=d.items.every(y=>y.done);if(all&&!d.cleared){d.cleared=true;party(d.items.length)}save();draw()},450)}});
-if(x.done)n.className='note done';return n}));
-if(!d.items.length)$('today').textContent='下の付箋を貼って、今日のページを作ろう';
-$('msg').textContent=!d.locked?'今日やることを選んでね':left?'終わったら付箋を剥がそう。あと'+left+'枚':'今日は全部できました';
-$('start').hidden=d.locked;$('start').disabled=!d.items.length;$('redo').hidden=!d.locked;$('desk').hidden=d.locked;drawLog();look();
-$('pool').replaceChildren(...S.pool.map((p,i)=>note(p.t,p.c,()=>{if(erasing)S.pool.splice(i,1);else d.items.push({id:uid(),t:p.t,c:p.c,done:false});save();draw()})));
-const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);
-$('week').replaceChildren(...[...'月火水木金土日'].map((w,i)=>{const a=new Date(mon);a.setDate(mon.getDate()+i);const r=S.days[key(a)],e=document.createElement('div');if(key(a)===key(now))e.className='t';
-const n=r?r.items.filter(x=>x.done).length:0;e.innerText=w+' '+a.getDate()+'\n'+(r&&r.cleared?'💮':n?n+'枚':'');e.title=r?r.items.filter(x=>x.done).map(x=>x.t).join('、'):'';e.onclick=()=>{if(e.title)$('msg').textContent=w+'曜にできたこと：'+e.title};return e}))}
-function party(n){$('praise').textContent='朝決めた'+n+'個、ぜんぶ自分の力で剥がしました。決めたことをやり切るの、かっこいい。';$('party').showModal();
+if(x.done){n.className='note done';n.style.background='';n.style.color=''}return n}));
+if(!d.locked)sortable($('today'),d.items,()=>{save();draw()});
+$('msg').textContent=!d.locked?'今日やることを選んでね':'';
+$('start').hidden=d.locked;$('hint').hidden=!(d.locked&&left>0);$('start').disabled=!d.items.length;$('redo').hidden=!d.locked;$('desk').hidden=d.locked;look();drawPool(d);
+const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7+7*wk);
+const sun=new Date(mon);sun.setDate(mon.getDate()+6);$('wlab').textContent=(mon.getMonth()+1)+'月'+(mon.getMonth()!==sun.getMonth()?'〜'+(sun.getMonth()+1)+'月':'');$('wnext').disabled=wk>=0;
+$('week').replaceChildren(...[...'月火水木金土日'].map((w,i)=>{const a=new Date(mon);a.setDate(mon.getDate()+i);const kk=key(a),r=S.days[kk],e=document.createElement('div');if(kk===key(now))e.className='t';if(kk===selDay)e.className+=' s';
+const n=r?r.items.filter(x=>x.done).length:0,ts=r?r.items.filter(x=>x.done).map(x=>x.t).join('、'):'';e.innerText=a.getDate()+'('+w+')\n'+(r&&r.cleared?'💮':n?n+'枚':'');
+e.onclick=()=>{selDay=kk===key(now)?null:kk;draw();if(ts)$('msg').textContent=a.getDate()+'('+w+')に達成❗️'+ts};return e}))}
+function party(n){$('praise').textContent='朝決めた'+n+'個、ぜんぶ自分の力で達成しました。決めたことをやり切ってエライ✨️👏';$('party').showModal();
 for(let i=0;i<70;i++){const k=document.createElement('i');k.className='k c'+i%5;k.style.left=Math.random()*100+'vw';k.style.animationDelay=Math.random()+'s';$('party').append(k);setTimeout(()=>k.remove(),3800)}
 try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.16;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.7)})}catch(e){}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),L=()=>S.log||(S.log=[]);
-function addLog(x){x.id=x.id||uid();if(!L().some(l=>l.id===x.id))L().push({id:x.id,d:key(new Date()),t:x.t,src:'fusen',mood:'',note:''})}
-function rmLog(x){const i=L().findIndex(l=>l.id===x.id);if(i>=0&&!L()[i].note&&!L()[i].mood)L().splice(i,1)}
-function drawLog(){const k=key(new Date()),mo={good:'😆',ok:'🙂',hard:'😣'},nm={good:'たのしい',ok:'ふつう',hard:'むずかしい'};
-const el=(t,p,...c)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...c);return e};
-const td=L().filter(l=>l.d===k);
-$('loglist').replaceChildren(...(td.length?td.map(l=>{
-const ta=el('textarea',{rows:2,value:l.note,placeholder:'ひと言（なにを作った？なにが分かった？）'});ta.style.cssText='width:100%;margin-top:6px';ta.onchange=()=>{l.note=ta.value;save()};
-const row=el('div',{className:'row'},...['good','ok','hard'].map(m=>{const b=el('button',{type:'button',textContent:mo[m]+' '+nm[m]});if(l.mood===m)b.className='go';b.onclick=()=>{l.mood=l.mood===m?'':m;save();drawLog()};return b}));
-if(l.src==='free'){const x=el('button',{type:'button',textContent:'消す'});x.onclick=()=>{L().splice(L().indexOf(l),1);save();drawLog()};row.append(x)}
-return el('div',{className:'lc'},el('b',{textContent:(l.src==='free'?'✎ ':'')+l.t}),row,ta)}):[el('p',{textContent:'付箋を剥がすと、ここに記録されるよ。'})]));
-const days={};L().filter(l=>l.d!==k).forEach(l=>(days[l.d]=days[l.d]||[]).push(l));
-$('hist').replaceChildren(...Object.keys(days).sort().reverse().slice(0,14).map(d=>{const dt=new Date(d+'T00:00');return el('div',{className:'lc'},el('b',{textContent:(dt.getMonth()+1)+'/'+dt.getDate()+'（'+'日月火水木金土'[dt.getDay()]+'）'}),...days[d].map(l=>el('div',{textContent:(mo[l.mood]||'・')+' '+l.t+(l.note?'：'+l.note:'')})))}))}
-$('newlog').onclick=()=>{$('nf').hidden=!$('nf').hidden;if(!$('nf').hidden)$('nt').focus()};
-$('nf').onsubmit=e=>{e.preventDefault();const t=$('nt').value.trim();if(!t||!ready)return;L().push({id:uid(),d:key(new Date()),t,src:'free',mood:'',note:''});$('nt').value='';$('nf').hidden=true;save();drawLog()};
+function addLog(x){x.id=x.id||uid();if(!L().some(l=>l.id===x.id))L().push({id:x.id,d:key(new Date()),t:x.t})}
+function rmLog(x){const i=L().findIndex(l=>l.id===x.id);if(i>=0)L().splice(i,1)}
 const WP=['#d9d3c7','repeating-linear-gradient(90deg,#0000 0 20px,#ffffff66 20px 40px),#c4dccb','#c7d9ec','radial-gradient(#ffffff99 3px,#0000 3.5px) 0 0/24px 24px,#d6c9e0','#efe0b8'];
-function look(){const o=S.look||(S.look={sc:0,wp:0});for(let i=0;i<4;i++)$('s'+i).style.display=i==o.sc?'':'none';$('win').parentNode.style.setProperty('--wp',WP[o.wp]);$('sc').value=o.sc;$('wp').value=o.wp}
-$('sc').onchange=()=>{L();S.look.sc=+$('sc').value;save();look()};$('wp').onchange=()=>{L();S.look.wp=+$('wp').value;save();look()};
+const DK=[['#c9a272','#a97d52'],['#b98a5e','#8a603d'],['#8c98a3','#6d7882']];
+function look(){const o=S.look||(S.look={sc:0,wp:0,dk:0}),r=document.documentElement.style;for(let i=0;i<4;i++)$('s'+i).style.display=i==o.sc?'':'none';$('win').parentNode.style.setProperty('--wp',WP[o.wp]);r.setProperty('--dk',DK[o.dk||0][0]);r.setProperty('--dke',DK[o.dk||0][1]);$('sc').value=o.sc;$('wp').value=o.wp;$('dk').value=o.dk||0}
+$('sc').onchange=()=>{L();S.look.sc=+$('sc').value;save();look()};$('wp').onchange=()=>{L();S.look.wp=+$('wp').value;save();look()};$('dk').onchange=()=>{L();S.look.dk=+$('dk').value;save();look()};
+$('setl').onclick=e=>{e.preventDefault();$('st').showModal()};
 $('bk').onclick=()=>{$('bt').textContent='この文字を全部コピーして、メモなどに保存してね';$('ta').value=JSON.stringify(S);$('ok').hidden=true;$('box').showModal()};
 $('ld').onclick=()=>{$('bt').textContent='保存した文字を貼って、OKを押してね（今の記録は置き換わります）';$('ta').value='';$('ok').hidden=false;$('box').showModal()};
-$('ok').onclick=()=>{try{const o=JSON.parse($('ta').value);if(!o.pool||!o.days)throw 0;S=o;save();draw();$('box').close()}catch(e){$('bt').textContent='読み込めませんでした。文字を全部貼れているか確かめてね'}};
+$('ok').onclick=()=>{try{const o=JSON.parse($('ta').value);if(!o.pool||!o.days)throw 0;S=o;fix();save();draw();$('box').close()}catch(e){$('bt').textContent='読み込めませんでした。文字を全部貼れているか確かめてね'}};
 $('no').onclick=()=>$('box').close();
 $('start').onclick=()=>{day().locked=true;save();draw()};
 $('redo').onclick=()=>{const d=day();d.items.forEach(rmLog);d.items=[];d.locked=false;d.cleared=false;save();draw()};
-$('add').onsubmit=e=>{e.preventDefault();const t=$('text').value.trim();if(!t||!ready)return;S.pool.push({t,c:S.pool.length%5});$('text').value='';save();draw()};
-$('erase').onclick=()=>{erasing=!erasing;$('erase').textContent=erasing?'はがし終わり':'はがす';$('msg').textContent=erasing?'机からはがしたい付箋をタップしてね':'今日やることを選んでね'};
+$('erase').onclick=()=>{erasing=!erasing;$('erase').classList.toggle('go',erasing);draw()};
+$('new').onclick=()=>{if(ready)openEd({id:uid(),t:'',col:cur,isNew:true})};
+$('eok').onclick=()=>{const t=$('en').value.trim();if(ep.isNew){if(!t)return;delete ep.isNew;ep.t=t;cur=ep.col;S.pool.push(ep)}else ep.t=t||ep.t;save();$('ed').close();draw()};
+$('pok').onclick=()=>$('party').close();$('stc').onclick=()=>$('st').close();
+$('ecl').onclick=()=>$('ed').close();
+$('edel').onclick=()=>{S.pool.splice(S.pool.indexOf(ep),1);save();$('ed').close();draw()};
+$('wprev').onclick=()=>{wk--;selDay=null;draw()};$('wnext').onclick=()=>{if(wk<0){wk++;selDay=null;draw()}};
 function view(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,night=h<6||h>=17,p=night?((h+7)%24)/13:(h-6)/11;
 $('sky').style.fill=night?'#1f2d52':h<9?'#f9d9bd':h<15?'#8fcaf0':'#f6a873';
 $('sun').setAttribute('cx',50+220*p);$('sun').setAttribute('cy',70-45*Math.sin(Math.PI*p));
 $('sun').style.fill=night?'#f3efc8':'#ffd23f';$('stars').style.display=night?'':'none';document.querySelectorAll('#win .lit').forEach(e=>e.style.fill=night?'#ffe27a':'#dcecf5')}
 view();setInterval(view,60000);
 (()=>{try{const j=localStorage.getItem('fusen');if(j)S=JSON.parse(j)}catch(e){$('msg').textContent='記録を読み込めませんでした。'}
+fix();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 ready=true;draw()})();
