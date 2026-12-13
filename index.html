@@ -34,7 +34,7 @@ h1,h2,#msg{color:#fff;text-shadow:0 1px 2px #000b,0 0 8px #0008}#msg{margin:12px
 select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px}.lb{color:#fff;text-shadow:0 1px 4px #000a}
 .wall h1{color:#7b5e4b;text-shadow:none;margin:0 0 8px;font-size:22px}
 .sw{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:3px solid transparent}.sw.on{border-color:var(--ink);outline:2px solid var(--paper)}.ib{font-size:22px;min-width:48px}
-.edit .note{outline:2px dashed var(--ink);outline-offset:2px}.note.drag{opacity:.75;position:relative;z-index:5}
+.note.drag{opacity:.75;position:relative;z-index:5}
 .grp{width:100%}.gh{display:flex;align-items:center;gap:6px;color:#fff;text-shadow:0 1px 3px #000a;font-size:14px;margin:6px 0}.gh i{width:14px;height:14px;border-radius:50%;display:inline-block}
 .week .s{outline:2px solid #fff}
 #rv,#rpt{position:fixed;inset:0;overflow:auto;z-index:60;padding:16px;background:var(--paper);color:var(--ink)}#rpt{background:#fff;color:#000;color-scheme:light;font-size:12px;z-index:70}#rpt table{font-size:10.5px}
@@ -44,7 +44,7 @@ select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid va
 #rpt h1,#rpt h2{color:#000;text-shadow:none}
 @page{size:A4 portrait;margin:12mm}
 @media print{body{background:#fff!important}body>main,#rv,dialog{display:none!important}#rpt{position:static;overflow:visible;padding:0;display:block}.noprint{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-#rpt td.c,#rpt th.c{width:34px;text-align:center;padding:2px}#rpt tr.miss td.c{background:#8c8c8c}#rpt tr.nj td.c{background:repeating-linear-gradient(45deg,#fff 0 3px,#ccc 3px 4px)}#rpt td.n,#rpt th.n{text-align:right;white-space:pre;font-variant-numeric:tabular-nums}
+#rpt td.c,#rpt th.c{width:34px;text-align:center;padding:2px}#rpt td.c.hdc{background:linear-gradient(to top right,#fff calc(50% - .6px),#777 calc(50% - .6px),#777 calc(50% + .6px),#fff calc(50% + .6px))}#rpt td.n,#rpt th.n{text-align:right;white-space:pre;font-variant-numeric:tabular-nums}
 </style></head><body><main>
 <div class="wall"><h1>ふせん手帳</h1><svg class="win" id="win" viewBox="0 0 320 180" role="img" aria-label="窓の外の景色">
 <rect x="30" y="8" width="260" height="150" id="sky"/>
@@ -63,9 +63,9 @@ select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid va
 <p id="msg">手帳を開いています…</p><div class="row" style="margin-bottom:8px"><button id="redo">決め直す</button></div>
 <div class="page"><div class="row" id="today"></div></div>
 <div class="row" style="margin-top:8px"><p id="hint" style="margin:0;flex:1 1 15em">完了したら付箋をタップで剥がしてね</p><button type="button" class="go" id="start" style="margin-left:auto">これで今日をはじめる</button></div>
-<section id="desk"><h2>タップで貼る</h2><div class="row" id="fdots" title="色で絞り込む" style="margin-bottom:6px"></div>
+<section id="desk"><h2>ふせんを編集</h2><div class="row" id="fdots" style="margin-bottom:6px"><button type="button" class="ib" id="sort" title="表示順（自分の順／色／あいうえお）" aria-label="表示順">↕</button><span class="row" id="fdotsd" title="色で絞り込む"></span></div>
 <div class="row" id="pool"></div>
-<div class="row" style="margin-top:10px"><button type="button" class="ib go" id="new" title="付箋を追加" aria-label="付箋を追加">＋</button><button type="button" class="ib" id="erase" title="付箋の編集・並び替え" aria-label="付箋の編集・並び替え">✎</button><button type="button" class="ib" id="sort" title="表示順（自由／色／あいうえお）" aria-label="表示順">↕</button></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ib" id="new" title="付箋を追加" aria-label="付箋を追加">＋</button></div>
 <div class="row" id="selbar" hidden style="margin-top:8px"></div></section>
 
 <p style="margin-top:28px"><button type="button" id="rvb" class="go" style="font-size:16px">これまでの学びを学習指導要領と照らし合わせる</button></p>
@@ -73,34 +73,35 @@ select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid va
 <dialog id="st"><h2 style="color:var(--ink);text-shadow:none">設定</h2><div style="display:grid;gap:12px;text-align:left"><label>窓の景色<br><select id="sc"><option value="0">山</option><option value="1">海</option><option value="2">まち</option><option value="3">森</option></select></label><label>壁紙（後ろの壁）<br><select id="wp"><option value="0">ベージュ</option><option value="1">ミントのしま</option><option value="2">ブルー</option><option value="3">むらさきのドット</option><option value="4">クリーム</option></select></label><label>机の色<br><select id="dk"><option value="0">明るい木</option><option value="1">こい木</option><option value="2">グレー</option></select></label><div><b>記録のバックアップ</b><p>記録を保存したり、ほかの端末に移したりする時に使います。</p><div class="row"><button type="button" id="bk">書き出す</button><button type="button" id="ld">読み込む</button></div></div></div><div style="margin-top:14px"><button type="button" class="go" id="stc">閉じる</button></div></dialog>
 <dialog id="box"><p id="bt"></p><textarea id="ta" rows="8" style="width:80vw;max-width:520px"></textarea><div class="row" style="justify-content:center;margin-top:8px"><button class="go" id="ok">OK</button><button id="no">閉じる</button></div></dialog>
 <dialog id="ed"><input id="en" maxlength="20" placeholder="付箋に書く" aria-label="名前"><input id="ey" maxlength="20" placeholder="よみ（並び替え用・なくてもOK）" aria-label="よみ" style="margin-top:8px;width:100%"><div class="row" id="edots" style="margin:10px 0;justify-content:center"></div><div class="row" style="justify-content:center"><button class="ib" id="edel" title="消す" aria-label="消す">🗑</button><button class="ib" id="ecl" title="閉じる" aria-label="閉じる">✕</button><button class="go ib" id="eok" title="決定" aria-label="決定">✓</button></div></dialog>
-<div id="rv" hidden><div class="rvin"><div class="row" style="justify-content:space-between"><b style="font-size:17px">学習指導要領との照合</b><button type="button" class="ib" id="rvx" title="閉じる" aria-label="閉じる">✕</button></div><div id="rvc"></div></div></div>
+<div id="rv" hidden><div class="rvin"><div class="row" style="justify-content:flex-start;gap:14px"><button type="button" class="ib" id="rvx" title="戻る" aria-label="戻る">◀ 戻る</button><b style="font-size:17px">学習指導要領との照合</b></div><div id="rvc"></div></div></div>
 <div id="rpt" hidden></div>
 <dialog id="party"><svg viewBox="0 0 100 100" aria-label="はなまる"><path d="M50 50c4-6 12 3 4 8s-18-4-12-14 24-9 24 5-18 24-32 14-11-34 8-39 34 7 33 22C92 40 85 22 73 26c3-16-18-23-26-12C36 5 18 15 23 27 8 27 4 46 15 53 5 65 18 80 30 75c2 15 24 19 30 8 15 9 31-6 24-17"/></svg><b>全部やりきった！</b><p id="praise"></p><button type="button" class="go" id="pok">やったね</button></dialog>
 </main><script>
 const $=id=>document.getElementById(id),key=d=>d.toLocaleDateString('sv');
 const PAL=['#f9c9a3','#a9dbe0','#e2edad','#c3e6c9','#f6e7a6','#f4b6c2','#d4c1ec','#cfd8dc'],LEG={c0:'#f9c9a3',c1:'#a9dbe0',c2:'#e2edad',c3:'#c3e6c9',c4:'#f6e7a6'},MAP={'工作':'c0','Udemy':'c1','映画':'c3','外出':'c2','タイピング':'c1','お絵描き':'c0','Unity':'c0','Blender':'c0','Simply Piano':'c3','英語':'c4','マイクラEdu':'c1','書道':'c4'};
 const DEF=[["ガラスペン", "#f9c9a3"], ["書道", "#f9c9a3"], ["Duolingo（言語）", "#f9c9a3"], ["英語", "#f9c9a3"], ["読書", "#f9c9a3"], ["Duolingo（算数）", "#a9dbe0"], ["タイピング", "#a9dbe0"], ["Udemy", "#a9dbe0"], ["Out School", "#a9dbe0"], ["マイクラEdu", "#a9dbe0"], ["Unity", "#a9dbe0"], ["Blender", "#a9dbe0"], ["Duolingo（チェス）", "#a9dbe0"], ["リングフィット", "#e2edad"], ["Fit Boxing", "#e2edad"], ["Interactive Warm-up", "#e2edad"], ["外出", "#e2edad"], ["カレッジ（午前）", "#c3e6c9"], ["カレッジ（午後）", "#c3e6c9"], ["ものづくりクラブ", "#c3e6c9"], ["絵画", "#c3e6c9"], ["学校", "#c3e6c9"], ["Simply Piano", "#f6e7a6"], ["Duolingo（音楽）", "#f6e7a6"], ["Simply Draw", "#f4b6c2"], ["お絵描き", "#f4b6c2"], ["Cooking", "#d4c1ec"], ["工作", "#d4c1ec"], ["手芸", "#d4c1ec"], ["YouTube授業", "#cfd8dc"], ["NHK", "#cfd8dc"], ["映画", "#cfd8dc"]];
-let S={pool:DEF.map(([t,col])=>({t,col})),days:{},look:{sc:2,wp:1,dk:1}},ref=null,ready=false,erasing=false,cur=PAL[0],justDragged=false,queue=Promise.resolve(),wk=0,selDay=null,filt=null,sortm=0;
+let S={pool:DEF.map(([t,col])=>({t,col})),days:{},look:{sc:2,wp:1,dk:1}},ref=null,ready=false,erasing=true,cur=PAL[0],justDragged=false,queue=Promise.resolve(),wk=0,selDay=null,filt=null,sortm=0;
 const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v),col=o=>{if(hex(o.col))return o.col;const k=o.cat||'c'+(o.c||0),c=(S.cats||[]).find(c=>c.id===k);return c&&hex(c.c)?c.c:LEG[k]||PAL[0]},fg=h=>{const n=parseInt(h.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150?'#222':'#fff'};
 function fix(){S.pool.forEach(p=>{p.id=p.id||uid();p.cat=p.cat||MAP[p.t]||'c'+((p.c||0)%5);p.col=col(p)});Object.values(S.days).forEach(d=>(d.items||[]).forEach(x=>{x.id=x.id||uid();x.col=col(x)}));S.look=S.look||{sc:0,wp:0,dk:0}}
 const day=()=>S.days[key(new Date())]||(S.days[key(new Date())]={items:[],locked:false});
 function save(){const j=JSON.stringify(S);try{localStorage.setItem('fusen',j)}catch(e){}
 if(ref)queue=queue.then(()=>ref.set(JSON.parse(j))).catch(()=>{$('msg').textContent='保存できませんでした。通信を確かめてね。'})}
 function note(t,c,fn){const b=document.createElement('button');b.className='note';b.textContent=t;b.style.background=c;b.style.color=fg(c);b.onclick=()=>ready&&!justDragged&&fn(b);return b}
-function sortable(box,arr,done,mv){[...box.children].forEach((el,i)=>{el.style.touchAction='none';el.onpointerdown=e=>{if(e.button)return;const sx=e.clientX,sy=e.clientY;let drag=false;el.setPointerCapture(e.pointerId);
+function sortable(box,arr,done,mv,so){[...box.children].forEach((el,i)=>{if(so&&!el.classList.contains('sel'))return;el.style.touchAction='none';el.onpointerdown=e=>{if(e.button)return;const sx=e.clientX,sy=e.clientY;let drag=false;el.setPointerCapture(e.pointerId);
 const mv=v=>{if(!drag&&Math.hypot(v.clientX-sx,v.clientY-sy)>8){drag=true;el.classList.add('drag')}if(drag)el.style.transform='translate('+(v.clientX-sx)+'px,'+(v.clientY-sy)+'px)'};
 const up=v=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(!drag)return;el.style.visibility='hidden';const t=document.elementFromPoint(v.clientX,v.clientY);el.style.visibility='';el.style.transform='';el.classList.remove('drag');const o=t&&t.closest&&t.closest('.note'),to=o?[...box.children].indexOf(o):-1;if(to>=0&&to!==i){(mv||((a,b)=>{const[m]=arr.splice(a,1);arr.splice(b,0,m)}))(i,to)}justDragged=true;setTimeout(()=>justDragged=false,60);done()};
 el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}})}
 function dots(box,get,set){box.replaceChildren(...PAL.map(c=>{const b=document.createElement('button');b.type='button';b.className='sw'+(get()===c?' on':'');b.style.background=c;b.setAttribute('aria-label','色');b.onclick=()=>{set(c);dots(box,get,set)};return b}))}
-let ep=null;function openEd(p){ep=p;$('en').value=p.t;$('ey').value=p.y||'';$('edel').hidden=!!p.isNew;dots($('edots'),()=>col(p),v=>p.col=v);$('ed').showModal();if(p.isNew)$('en').focus()}
+let ep=null;function openEdN(){const P=S.pool.filter(p=>sel.has(p.id));if(P.length==1)return openEd(P[0]);ep={multi:P,col:col(P[0])};$('en').hidden=$('ey').hidden=$('edel').hidden=true;dots($('edots'),()=>ep.col,v=>ep.col=v);$('ed').showModal()}
+function openEd(p){$('en').hidden=$('ey').hidden=false;ep=p;$('en').value=p.t;$('ey').value=p.y||'';$('edel').hidden=!!p.isNew;dots($('edots'),()=>col(p),v=>p.col=v);$('ed').showModal();if(p.isNew)$('en').focus()}
 function drawPool(d){$('desk').classList.toggle('edit',erasing);const P=$('pool'),kn=v=>(v||'').replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 if(filt&&!S.pool.some(p=>col(p)===filt))filt=null;
 let V=S.pool.filter(p=>!filt||col(p)===filt);
 if(sortm==1)V=[...V].sort((a,b)=>PAL.indexOf(col(a))-PAL.indexOf(col(b)));
 if(sortm==2)V=[...V].sort((a,b)=>kn(a.y||a.t).localeCompare(kn(b.y||b.t),'ja'));
 P.replaceChildren(...V.map(p=>{const n=note(p.t,col(p),()=>{if(erasing){sel.has(p.id)?sel.delete(p.id):sel.add(p.id);drawPool(d)}else{d.items.push({id:uid(),t:p.t,col:col(p),done:false});save();draw()}});if(erasing&&sel.has(p.id)){n.classList.add('sel');n.textContent='✓ '+p.t}return n}));
-if(erasing&&sortm==0&&!filt)sortable(P,S.pool,()=>{save();draw()},mvSel);drawSel();
-$('fdots').replaceChildren(...PAL.filter(c=>S.pool.some(p=>col(p)===c)).map(c=>{const b=document.createElement('button');b.type='button';b.className='sw'+(filt===c?' on':'');b.style.background=c;b.setAttribute('aria-label','色で絞り込む');b.onclick=()=>{filt=filt===c?null:c;draw()};return b}));
+if(erasing&&sortm==0&&!filt)sortable(P,S.pool,()=>{save();draw()},mvSel,1);drawSel();
+$('fdotsd').replaceChildren(...PAL.filter(c=>S.pool.some(p=>col(p)===c)).map(c=>{const b=document.createElement('button');b.type='button';b.className='sw'+(filt===c?' on':'');b.style.background=c;b.setAttribute('aria-label','色で絞り込む');b.onclick=()=>{filt=filt===c?null:c;draw()};return b}));
 $('sort').textContent=['↕','🎨','あ'][sortm]}
 function draw(){const d=day(),left=d.items.filter(x=>!x.done).length;
 $('today').replaceChildren(...d.items.map((x,i)=>{const n=note((x.done?'✓ ':'')+x.t,col(x),el=>{
@@ -109,7 +110,7 @@ else if(x.done){x.done=false;rmLog(x);d.cleared=false;save();draw()}
 else{el.classList.add('peel');el.disabled=true;setTimeout(()=>{x.done=true;addLog(x);const all=d.items.every(y=>y.done);if(all&&!d.cleared){d.cleared=true;party(d.items.length)}save();draw()},450)}});
 if(x.done){n.className='note done';n.style.background='';n.style.color=''}return n}));
 if(!d.locked)sortable($('today'),d.items,()=>{save();draw()});
-$('msg').textContent=!d.locked?'今日やることを選んでね':'';
+$('msg').textContent=!d.locked?'今日やること':'';
 $('start').hidden=d.locked;$('hint').hidden=!(d.locked&&left>0);$('start').disabled=!d.items.length;$('redo').hidden=!d.locked;$('desk').hidden=d.locked;look();drawPool(d);
 const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7+7*wk);
 const sun=new Date(mon);sun.setDate(mon.getDate()+6);$('wlab').textContent=(mon.getMonth()+1)+'月'+(mon.getMonth()!==sun.getMonth()?'〜'+(sun.getMonth()+1)+'月':'');$('wnext').disabled=wk>=0;
@@ -132,27 +133,30 @@ const sel=new Set(),E=(t,p,...c)=>{const e=document.createElement(t);Object.assi
 function mvSel(i,to){const A=S.pool,p=A[i];if(sel.has(p.id)&&sel.size>1){const tg=A[to];if(sel.has(tg.id))return;const ch=A.filter(x=>sel.has(x.id)),rs=A.filter(x=>!sel.has(x.id));let at=rs.indexOf(tg);if(to>i)at++;rs.splice(at,0,...ch);S.pool=rs}else{const[m]=A.splice(i,1);A.splice(to,0,m)}}
 function drawSel(){const b=$('selbar');b.hidden=!(erasing&&sel.size);if(b.hidden)return;
 const bt=(t,f,ttl)=>{const x=E('button',{type:'button',className:'ib',textContent:t,title:ttl});x.setAttribute('aria-label',ttl);x.onclick=f;return x};
-const mv=top=>()=>{const ch=S.pool.filter(p=>sel.has(p.id)),rs=S.pool.filter(p=>!sel.has(p.id));S.pool=top?[...ch,...rs]:[...rs,...ch];save();draw()};
-const dl=bt('🗑',()=>{if(dl.dataset.arm){S.pool=S.pool.filter(p=>!sel.has(p.id));sel.clear();save();draw()}else{dl.dataset.arm=1;dl.textContent='もう一度';setTimeout(()=>{dl.textContent='🗑';delete dl.dataset.arm},3000)}},'選んだ付箋を消す（2回押す）');
-b.replaceChildren(E('span',{textContent:sel.size+'枚',style:'color:#fff;text-shadow:0 1px 2px #000b'}),...PAL.map(c=>{const x=E('button',{type:'button',className:'sw'});x.style.background=c;x.setAttribute('aria-label','色を変える');x.onclick=()=>{S.pool.forEach(p=>{if(sel.has(p.id))p.col=c});save();draw()};return x}),bt('⤒',mv(1),'先頭へ移す'),bt('⤓',mv(0),'末尾へ移す'),...(sel.size==1?[bt('✎',()=>openEd(S.pool.find(p=>sel.has(p.id))),'名前を変える')]:[]),dl,bt('全',()=>{S.pool.filter(p=>!filt||col(p)===filt).forEach(p=>sel.add(p.id));draw()},'すべて選ぶ'),bt('✕',()=>{sel.clear();draw()},'選択をやめる'))}
+const step=dir=>()=>{const A=S.pool;if(dir<0){for(let i=1;i<A.length;i++)if(sel.has(A[i].id)&&!sel.has(A[i-1].id))[A[i-1],A[i]]=[A[i],A[i-1]]}else{for(let i=A.length-2;i>=0;i--)if(sel.has(A[i].id)&&!sel.has(A[i+1].id))[A[i+1],A[i]]=[A[i],A[i+1]]}save();draw()};
+const dl=bt('🗑',()=>{if(dl.dataset.arm){S.pool=S.pool.filter(p=>!sel.has(p.id));sel.clear();save();draw()}else{dl.dataset.arm=1;dl.textContent='もう一度';setTimeout(()=>{dl.textContent='🗑';delete dl.dataset.arm},3000)}},'消す（2回押す）');
+const paste=()=>{const d=day();S.pool.filter(p=>sel.has(p.id)).forEach(p=>d.items.push({id:uid(),t:p.t,col:col(p),done:false}));sel.clear();save();draw()},okb=bt('✔',paste,'貼る');okb.classList.add('go');
+b.replaceChildren(E('span',{textContent:sel.size+'枚',style:'color:#fff;text-shadow:0 1px 2px #000b'}),okb,bt('✎',openEdN,'編集'),dl,bt('←',step(-1),'前へ移動'),bt('→',step(1),'後ろへ移動'))}
+
 const GEN=['k_speak','k_write','k_read','soc','math_num','math_shape','sci_p','sci_l','art_make','m_sing','pe_body','e_listen','toku','sogo','prog','moral'];
 const RULES=[['絵|Draw|描|イラスト|アート',['art_make'],['art_view']],['工作|ものづくり|クラフト|Blender|3D|粘土',['art_make'],['math_shape','sew']],['手芸|縫|裁縫|編み',['sew'],['art_make']],['書道|習字|ペン字|ガラスペン|書写',['cal'],['art_make']],['読書|本|図書',['read_book','k_read'],[]],['英語|English|言語',['e_listen','e_read'],['e_talk','e_write','e_lang']],['タイピング|typing',['ict'],['k_write']],['Unity|プログラミング|Scratch|マイクラ|Minecraft',['prog'],['sogo','math_shape']],['Cooking|料理|調理',['cook'],[]],['リングフィット|Boxing|体操|ストレッチ|Warm|運動|ヨガ',['pe_body'],['pe_other','pe_ball']],['ピアノ|Piano|楽器|ギター|音楽',['m_sing'],['m_view']],['算数|計算|数学',['math_num'],['math_shape','math_other']],['チェス|将棋|囲碁|パズル',[],['math_shape','math_other']],['カレッジ|Out School|フリースクール|教室',['moral','k_speak','toku'],GEN],['クラブ|学校',[],GEN],['外出|散歩|お出かけ|公園',['soc_local','pe_body'],['pe_other','sci_l','toku','soc']],['NHK|YouTube|映画|動画|番組',[],['soc','sci_p','sci_l','k_speak']]];
 let DATA=null,LAB={};
 async function rvData(){if(DATA)return;const u=Uint8Array.from(atob(RVB),c=>c.charCodeAt(0));DATA=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());LAB=Object.fromEntries(DATA.topics)}
 const autoOf=t=>{const a=new Set(),m=new Set();RULES.forEach(r=>{if(new RegExp(r[0],'i').test(t)){r[1].forEach(x=>a.add(x));r[2].forEach(x=>m.add(x))}});if(!a.size&&!m.size)GEN.forEach(x=>m.add(x));return[[...a],[...m].filter(x=>!a.has(x))]},mapOf=t=>S.rv.map[t]||autoOf(t)[0];
-function acts(){const o={};Object.entries(S.days).forEach(([d,v])=>(v.items||[]).forEach(x=>{if(x.done){const a=o[x.t]||(o[x.t]={n:0,d:new Set()});a.n++;a.d.add(d)}}));return o}
+function acts(){const o={};Object.entries(S.days).forEach(([d,v])=>(v.items||[]).forEach(x=>{if(x.done&&v.locked){const a=o[x.t]||(o[x.t]={n:0,d:new Set()});a.n++;a.d.add(d)}}));return o}
 function drawRv(){const R=S.rv,A=acts(),ts=Object.keys(A).sort((x,y)=>A[y].d.size-A[x].d.size),order=DATA.topics.map(x=>x[0]);
 const cs=E('select',{},E('option',{value:'',textContent:'今の学年（目安）'}),...[1,2,3,4,5,6].map(i=>E('option',{value:'e'+i,textContent:'小'+i})),...[1,2,3].map(i=>E('option',{value:'m'+i,textContent:'中'+i})));cs.value=R.cur||'';cs.onchange=()=>{R.cur=cs.value;save()};
 const go=E('button',{type:'button',className:'go ib',textContent:'表を作る ▶',disabled:!ts.length});go.style.fontSize='18px';go.onclick=()=>showRpt(R.mode||0);
 const cards=ts.map(t=>{const[au,mb]=autoOf(t),cur=mapOf(t),ids=order.filter(id=>[...au,...mb,...cur].includes(id)),rest=order.filter(id=>!ids.includes(id));
-const cb=id=>{const i=E('input',{type:'checkbox',checked:cur.includes(id)});i.style.cssText='width:22px;height:22px;min-height:0';i.onchange=()=>{const st=new Set(mapOf(t));i.checked?st.add(id):st.delete(id);R.map[t]=[...st];save()};return E('label',{style:'display:block;margin:6px 0'},i,' '+LAB[id])};
-return E('div',{className:'lc'},E('b',{textContent:t+'　'+A[t].d.size+'日'}),...ids.map(cb),E('details',{},E('summary',{textContent:'ほかの教科から選ぶ'}),...rest.map(cb)))});
+const cb=id=>{const i=E('input',{type:'checkbox',checked:cur.includes(id)});i.style.cssText='width:22px;height:22px;min-height:0';i.onchange=()=>{const st=new Set(mapOf(t));i.checked?st.add(id):st.delete(id);R.map[t]=[...st];save()};const lb=LAB[id],sub=lb.includes('：');return E('label',{style:'display:block;margin:6px 0 6px '+(sub?'22px':'0')},i,' '+(sub?lb.split('：')[1]:lb))};const grp=L=>{const o=[],m={};L.forEach(id=>{const h=LAB[id].includes('：')?LAB[id].split('：')[0]:null;if(!h)o.push(cb(id));else{if(!m[h]){m[h]=E('details',{open:true},E('summary',{textContent:h,style:'font-weight:bold'}));o.push(m[h])}m[h].append(cb(id))}});return o};
+return E('div',{className:'lc'},E('b',{textContent:t+'　'+A[t].d.size+'日'}),...grp(ids),E('details',{},E('summary',{textContent:'ほかの教科から選ぶ'}),...grp(rest)))});
 $('rvc').replaceChildren(E('div',{className:'row',style:'margin:10px 0'},cs,go),...(ts.length?cards:[E('p',{textContent:'剥がした付箋がまだありません',style:'color:var(--sub);text-shadow:none'})]))}
 async function openRv(){try{await rvData()}catch(e){alert('この端末では、照合を使えません');return}S.rv=S.rv||{cur:'',map:{}};S.rv.map=S.rv.map||{};drawRv();$('rv').hidden=false}
 function showRpt(mode){const R=S.rv;R.mode=mode;save();const it=DATA.items,SB=DATA.subjects,A=acts(),n=it.length,T2={};
 Object.keys(A).forEach(t=>mapOf(t).forEach(id=>{(T2[id]=T2[id]||new Set()).add(t)}));
 const cb=R.cur?(R.cur[0]=='e'?Math.floor((+R.cur.slice(1)-1)/2):3):-1,hit=new Array(n).fill(null),show=new Array(n).fill(0);
 it.forEach((r,i)=>{if(r[4]){const ts=new Set();r[5].forEach(id=>T2[id]&&T2[id].forEach(t=>ts.add(t)));if(ts.size){const d=new Set(),per={};ts.forEach(t=>{per[t]=A[t].d.size;A[t].d.forEach(x=>d.add(x))});hit[i]={d:d.size,per}}}});
+const tdv=Object.values(T2).map(ts=>{const d=new Set();ts.forEach(t=>A[t].d.forEach(x=>d.add(x)));return d.size}).sort((a,b)=>a-b),med=tdv.length?tdv[Math.floor((tdv.length-1)/2)]:0,q75=tdv.length?tdv[Math.floor((tdv.length-1)*0.75)]:0,star=d=>d>med&&d>=q75;
 const BN=['小1・2','小3・4','小5・6','中学校','共通'],cell=SB.map(()=>BN.map(()=>[0,0,0]));
 it.forEach((r,i)=>{if(r[4]){const c=cell[r[0]][r[2]];if(r[5].length){c[1]++;if(hit[i])c[0]++}else c[2]++}});
 let st=[];it.forEach((r,i)=>{if(i&&r[0]!==it[i-1][0])st=[];while(st.length&&st[st.length-1][1]>=r[1])st.pop();if(hit[i]){st.forEach(x=>show[x[0]]=1);show[i]=1}st.push([i,r[1]])});
@@ -165,10 +169,10 @@ bk.onclick=()=>{$('rpt').hidden=true};pr.onclick=()=>window.print();ms.onchange=
 const tb=E('div',{className:'noprint',style:'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px'},bk,pr,ms),P=(t,s)=>E('p',{textContent:t,style:'margin:2px 0 6px;color:#000;text-shadow:none;'+(s||'')});
 const mx=E('table',{},E('tr',{},E('th',{textContent:'教科等'}),...BN.map(x=>E('th',{className:'n',textContent:x})),E('th',{className:'n',textContent:'合計'})),...SB.map((nm,s)=>{const t=cell[s].reduce((a,c)=>[a[0]+c[0],a[1]+c[1],0],[0,0,0]);return E('tr',{},E('td',{textContent:nm}),...cell[s].map(c=>E('td',{className:'n',textContent:fm(c)})),E('td',{className:'n',textContent:fm(t)}))}),E('tr',{className:'hd'},E('td',{textContent:'全体'}),...BN.map((x,b)=>E('td',{className:'n',textContent:fm(cell.reduce((a,r)=>[a[0]+r[b][0],a[1]+r[b][1]],[0,0]))})),E('td',{className:'n',textContent:fm(tot)})));
 const td=Object.entries(T2).map(([id,ts])=>{const d=new Set();ts.forEach(t=>A[t].d.forEach(x=>d.add(x)));return[id,d.size,[...ts].map(t=>t+' '+A[t].d.size+'日').join('、')]}).sort((a,b)=>b[1]-a[1]).slice(0,8),
-top=E('table',{},E('tr',{},E('th',{textContent:'よく取り組めている分野'}),E('th',{className:'n',textContent:'日数'}),E('th',{textContent:'活動'})),...td.map(x=>E('tr',{},E('td',{textContent:LAB[x[0]]}),E('td',{className:'n',textContent:x[1]}),E('td',{textContent:x[2]}))));
+top=E('table',{},E('tr',{},E('th',{textContent:'よく取り組めている分野'}),E('th',{className:'n',textContent:'日数'}),E('th',{textContent:'活動'})),...td.map(x=>E('tr',{},E('td',{textContent:LAB[x[0]]+(star(x[1])?' ⭐':'')}),E('td',{className:'n',textContent:x[1]}),E('td',{textContent:x[2]}))));
 const secs=SB.map((nm,s)=>{if(!rows[s].length)return null;const h=cell[s].reduce((a,c)=>a+c[0],0),t=cell[s].reduce((a,c)=>a+c[1],0);return E('div',{},E('h2',{textContent:nm+'　（💮 '+h+' / '+t+'）'}),E('table',{},E('tr',{},E('th',{className:'c',textContent:''}),E('th',{textContent:'学年',style:'width:14%'}),E('th',{textContent:'内容'}),E('th',{className:'n',textContent:'日数',style:'width:6%'}),E('th',{textContent:'取り組んだ活動',style:'width:20%'})),...rows[s].map(i=>{const r=it[i],h=hit[i],lf=r[4],can=r[5].length>0,rel=cb>=0&&r[2]<4?(r[2]>cb?'先取り':r[2]<cb?'既習':''):'';
-return E('tr',{className:lf?(h?'hit':can?'miss':'nj'):'hd'},E('td',{className:'c',textContent:h?(h.d>=5?'💮⭐':'💮'):''}),E('td',{textContent:lf?r[3]+(rel?'\n'+rel:''):'',style:'white-space:pre-wrap'}),E('td',{className:'t',textContent:(!h&&r[6].length>56&&mode!=1)?r[6].replace(/\s+/g,' ').slice(0,56)+'…':r[6],style:'padding-left:'+(4+(r[1]-1)*8)+'px'}),E('td',{className:'n',textContent:h?h.d:''}),E('td',{textContent:h?Object.entries(h.per).map(([t,d])=>t+' '+d+'日').join('、'):''}))}))) }).filter(Boolean);
-$('rpt').replaceChildren(tb,E('h1',{textContent:'学びの記録と学習指導要領の照合（目安）',style:'font-size:18px;margin:0 0 6px'}),P('小学校・中学校の学習指導要領（平成29年告示）コード表を基に作成　'+(R.cur?'現在：'+(R.cur[0]=='e'?'小':'中')+R.cur.slice(1)+'年　':'')+'期間：'+fr+' 〜 '+la+'（'+all.size+'日）'),P('全体の進み具合：💮 '+tot[0]+' / 対象 '+tot[1]+' 項目（'+(tot[1]?Math.round(tot[0]/tot[1]*100):0)+'%）　このほか、機械的に判定できない項目が '+tot[2]+' 件あります。'),P('💮＝その内容に関わる活動に取り組んだ（日数は取り組んだ日）　⭐＝5日以上　🌱＝まだ取り組んでいない　灰色の欄＝未取り組み　斜線の欄＝判定外。習得や到達を示すものではありません。','font-size:11px'),mx,...(td.length?[top]:[]),...secs);
+return E('tr',{className:lf?(h?'hit':can?'miss':'nj'):'hd'},E('td',{className:'c'+(lf?'':' hdc'),textContent:h?(star(h.d)?'💮⭐':'💮'):(lf?(can?'🌱':'－'):'')}),E('td',{textContent:lf?r[3]+(rel?'\n'+rel:''):'',style:'white-space:pre-wrap'}),E('td',{className:'t',textContent:(!h&&r[6].length>56&&mode!=1)?r[6].replace(/\s+/g,' ').slice(0,56)+'…':r[6],style:'padding-left:'+(4+(r[1]-1)*8)+'px'}),E('td',{className:'n',textContent:h?h.d:''}),E('td',{textContent:h?Object.entries(h.per).map(([t,d])=>t+' '+d+'日').join('、'):''}))}))) }).filter(Boolean);
+$('rpt').replaceChildren(tb,E('h1',{textContent:'学びの記録と学習指導要領の照合（目安）',style:'font-size:18px;margin:0 0 6px'}),P('小学校・中学校の学習指導要領（平成29年告示）コード表を基に作成　'+(R.cur?'現在：'+(R.cur[0]=='e'?'小':'中')+R.cur.slice(1)+'年　':'')+'期間：'+fr+' 〜 '+la+'（'+all.size+'日）'),P('全体の進み具合：💮 '+tot[0]+' / 対象 '+tot[1]+' 項目（'+(tot[1]?Math.round(tot[0]/tot[1]*100):0)+'%）　このほか、機械的に判定できない項目が '+tot[2]+' 件あります。'),P('💮＝取り組んだ（日数は、取り組んだ日）　⭐＝取り組んだ分野の中で、日数が上位　🌱＝まだ取り組んでいない　－＝このアプリでは判定できない項目　斜線＝見出し（評価の対象外）。習得や到達を示すものではありません。','font-size:11px'),mx,...(td.length?[top]:[]),...secs);
 $('rpt').hidden=false;$('rpt').scrollTop=0}
 $('rvb').onclick=openRv;$('rvx').onclick=()=>{$('rv').hidden=true};
 $('bk').onclick=()=>{$('bt').textContent='この文字を全部コピーして、メモなどに保存してね';$('ta').value=JSON.stringify(S);$('ok').hidden=true;$('box').showModal()};
@@ -177,9 +181,8 @@ $('ok').onclick=()=>{try{const o=JSON.parse($('ta').value);if(!o.pool||!o.days)t
 $('no').onclick=()=>$('box').close();
 $('start').onclick=()=>{day().locked=true;save();draw()};
 $('redo').onclick=()=>{const d=day();d.items.forEach(rmLog);d.items=[];d.locked=false;d.cleared=false;save();draw()};
-$('erase').onclick=()=>{erasing=!erasing;if(!erasing)sel.clear();$('erase').classList.toggle('go',erasing);draw()};
-$('new').onclick=()=>{if(ready)openEd({id:uid(),t:'',col:cur,isNew:true})};
-$('eok').onclick=()=>{const t=$('en').value.trim();if(ep.isNew){if(!t)return;delete ep.isNew;ep.t=t;cur=ep.col;S.pool.push(ep)}else ep.t=t||ep.t;ep.y=$('ey').value.trim();save();$('ed').close();draw()};
+$('new').onclick=()=>{if(ready){$('new').classList.add('go');openEd({id:uid(),t:'',col:cur,isNew:true})}};$('ed').addEventListener('close',()=>$('new').classList.remove('go'));
+$('eok').onclick=()=>{if(ep.multi){ep.multi.forEach(p=>p.col=ep.col);save();$('ed').close();draw();return}const t=$('en').value.trim();if(ep.isNew){if(!t)return;delete ep.isNew;ep.t=t;cur=ep.col;S.pool.push(ep)}else ep.t=t||ep.t;ep.y=$('ey').value.trim();save();$('ed').close();draw()};
 $('pok').onclick=()=>$('party').close();$('stc').onclick=()=>$('st').close();
 $('sort').onclick=()=>{sortm=(sortm+1)%3;draw()};
 $('ecl').onclick=()=>$('ed').close();
