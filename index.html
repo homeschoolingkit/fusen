@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ふせん手帳</title>
-<meta name="claude:search" content="付箋を手帳に貼り、終わったら剥がすやることアプリ。朝決めた分を全部剥がすとお祝いが出て、記録が残る。">
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.svg"><title>ふせん手帳</title>
 <style>
 :root{color-scheme:light;--paper:#fbfbf8;--ink:#26303a;--sub:#596570;--line:#cfd8df;--accent:#2d5d8c;--edge:#1b3f63;--on:#fff;--tray:#e9eef2;--k:1;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -234,10 +233,10 @@ const roomH=(o,now)=>'<div class="wl">'+wallH(o.wp)+'</div><div class="ws"></div
 let lookKey='';
 function look(force){const o=S.look,r=document.documentElement.style,k=key(new Date()),q=JSON.stringify(o)+k+new Date().getHours()+(new Date().getMinutes()>=30);if(q===lookKey&&!force)return;lookKey=q;r.setProperty('--desk',DESK[o.dk]);r.setProperty('--dke',DKE[o.dk]);
 $('room').innerHTML=roomH(o,true)+'<div class="cal"><h1>ふせん手帳</h1><p>'+mdw(k)+'</p></div><button type="button" id="setl" aria-label="設定">'+GEAR+'</button><button type="button" id="win" aria-label="窓からおでかけする"><span>おでかけ</span></button>';$('win').onclick=openOdk;$('setl').onclick=()=>{drawSet();$('set').hidden=false;$('set').scrollTop=0}}
-const ODK='https://claude.ai/artifact/Az1kooAq5KHi3yszDRp4Mj';
+const ODK='odekake/';
 function openOdk(){const ts=((S.days[key(new Date())]||{}).items||[]).filter(x=>!x.done).map(x=>x.t),an=['cat','pom','bird'][S.look.pt||0];
-$('odl').replaceChildren(...[['library','図書館へ行く','#f6e7a6'],['cafe','勉強カフェへ行く','#f9c9a3'],['friend','友達の家へ行く','#a9dbe0']].map(([p,t,c])=>{const a=E('a',{href:ODK+'#'+p+'-'+an,target:'_blank',rel:'noopener'},t,E('span',{textContent:'›'}));a.style.background=c;a.onclick=()=>{if(ts.length)try{navigator.clipboard.writeText(ts.join('\n')).catch(()=>{})}catch(e){}setTimeout(()=>$('odk').close(),300)};return a}));
-$('odm').textContent=ts.length?'行き先をタップすると、今日の残りのふせん'+ts.length+'まいをコピーします。着いたら、書くところに貼り付けてね。':'今日のふせんは、まだ貼ってありません。行き先でも書けます。';$('odk').showModal()}
+$('odl').replaceChildren(...[['library','図書館へ行く','#f6e7a6'],['cafe','勉強カフェへ行く','#f9c9a3'],['friend','友達の家へ行く','#a9dbe0']].map(([p,t,c])=>{const a=E('a',{href:ODK+'#'+p+'-'+an},t,E('span',{textContent:'›'}));a.style.background=c;a.onclick=()=>$('odk').close();return a}));
+$('odm').textContent=ts.length?'今日の残りのふせん'+ts.length+'まいを持っていきます。むこうではがすと、手帳でもはがれます。':'今日のふせんは、まだ貼ってありません。行き先でも書けます。';$('odk').showModal()}
 $('odx').onclick=()=>$('odk').close();
 function drawSet(){const o=S.look;$('pv').innerHTML='<div class="room">'+roomH(o)+'</div>';
 const g=(id,f,im,ord)=>$(id).replaceChildren(...(ord||LN[f].map((_,i)=>i)).map(i=>{const b=E('button',{type:'button',className:(o[f]||0)===i?'on':''});b.innerHTML=im(i)+LN[f][i];b.setAttribute('aria-pressed',(o[f]||0)===i);b.onclick=()=>{o[f]=i;save();look();drawSet()};return b}));
@@ -316,5 +315,7 @@ let lastK=key(new Date());const tick=()=>{const k=key(new Date());if(k!==lastK){
 fix();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-ready=true;draw()})();
+ready=true;draw();cheer()})();
+function cheer(){const k=key(new Date()),d=S.days[k];if(d&&d.locked&&d.items.length&&d.items.every(x=>x.done)&&!d.cleared){d.cleared=true;if(!d.p){d.p=1;party(d.items.map(y=>({t:y.t,c:col(y)})),k)}save();draw()}}
+const reload=()=>{try{const j=localStorage.getItem('fusen');if(j){S=JSON.parse(j);fix();if(editDay&&!S.days[editDay])editDay=null;draw();cheer()}}catch(e){}};addEventListener('pageshow',e=>{if(e.persisted)reload()});addEventListener('storage',e=>{if(e.key==='fusen'&&e.newValue)reload()});
 </script></body></html>
