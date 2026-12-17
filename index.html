@@ -2,8 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#cde2d4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ふせん手帳"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><title>ふせん手帳</title>
+<script>(()=>{const u=navigator.userAgent,v=+(u.match(/Version\/(\d+)/)||[])[1];if(!/iPhone|iPod/.test(u)||!(v>=26)||navigator.standalone)return;const r=document.documentElement;let on=0;const f=n=>{const p=innerHeight>innerWidth;if(n===1||!p)on=0;if(p&&screen.height-innerHeight<110)on=1;r.style.setProperty('--bb',on?'82px':'0px')};f();addEventListener('resize',f);addEventListener('pageshow',f);addEventListener('orientationchange',()=>setTimeout(f,400,1))})()</script>
 <style>
-:root{color-scheme:light;--paper:#fbfbf8;--ink:#26303a;--sub:#596570;--line:#cfd8df;--accent:#2d5d8c;--edge:#1b3f63;--on:#fff;--tray:#e9eef2;--k:1;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--paper:#fbfbf8;--ink:#26303a;--sub:#596570;--line:#cfd8df;--accent:#2d5d8c;--edge:#1b3f63;--on:#fff;--tray:#e9eef2;--k:1;--st:env(safe-area-inset-top,0px);--bb:0px;--sb:max(env(safe-area-inset-bottom,0px),var(--bb))}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--desk);color:var(--ink);font:500 16px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;-webkit-tap-highlight-color:transparent}
@@ -128,6 +129,7 @@ dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padd
 #rpt>*{margin-left:auto!important;margin-right:auto!important}#rpt .r1,#rpt .r2{table-layout:fixed}#rpt .r2 th:nth-child(1){width:7em}#rpt .r2 th:nth-child(2){width:4em}#rpt .r2 th:nth-child(4){width:15em}#rpt .r2 td{width:auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}#rpt .r2 .rpx{white-space:pre-wrap!important}#rpt .r1 td,#rpt .r1 th{white-space:normal!important;overflow-wrap:anywhere}#rpt .r1 th:nth-child(1){width:7em}#rpt .r1 th:nth-child(2){width:6em}#rpt .r1 th:nth-child(4){width:7.6em}
 @media screen and (max-width:640px){#rpt{padding:calc(14px + var(--st)) 12px calc(24px + var(--sb))}#rpt .r1,#rpt .r2{font-size:14px;line-height:1.55}#rpt .r1 td,#rpt .r1 th,#rpt .r2 td,#rpt .r2 th{padding:7px 5px}#rpt .r1 th,#rpt .r2 th{font-size:12px;line-height:1.4}#rpt .r1 th:nth-child(1){width:4.9em}#rpt .r1 th:nth-child(2){width:3.4em}#rpt .r1 th:nth-child(4){width:3.9em}
 #rpt .r2 th:nth-child(1){width:3.6em}#rpt .r2 th:nth-child(2){width:3.2em}#rpt .r2 th:nth-child(4){width:7em}#rpt .rpp select{flex:1}.rpd{flex-wrap:wrap}}
+.hd{align-items:center}.hd h2{white-space:nowrap}.hd #cnt{margin-left:auto}#pqy,.p1 #pqy{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--accent);font-size:15px;font-weight:700;white-space:nowrap}main.big #plan:has(~#pq[hidden]){margin-bottom:calc(16px + var(--sb))}
 </style></head><body>
 <main id="app">
 <div class="room" id="room"></div>
@@ -135,11 +137,11 @@ dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padd
 <div id="plan">
 <div class="wk"><button type="button" id="wprev" aria-label="前の週"><svg aria-hidden="true" viewBox="0 0 12 16" width="12" height="16"><path d="M10 2L3 8l7 6" fill="none" stroke="#596570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="week" id="week"></div><button type="button" id="wnext" aria-label="次の週"><svg aria-hidden="true" viewBox="0 0 12 16" width="12" height="16"><path d="M2 2l7 6-7 6" fill="none" stroke="#596570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <p id="wlab"></p>
-<div class="pg"><div class="hd"><h2 id="ttl">今日やること</h2><p id="cnt"></p></div><p id="msg" role="status">手帳を開いています…</p><div id="today" class="chips"></div><p id="hint"></p>
+<div class="pg"><div class="hd"><h2 id="ttl">今日やること</h2><p id="cnt"></p><button type="button" id="pqy"></button></div><p id="msg" role="status">手帳を開いています…</p><div id="today" class="chips"></div><p id="hint"></p>
 <button type="button" class="cta" id="start">これで今日をはじめる<svg aria-hidden="true" viewBox="0 0 12 16" width="12" height="16"><path d="M3 2l7 6-7 6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cta" id="eend" hidden></button></div>
 </div>
 <section id="desk"><button type="button" id="grip" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 12" width="24" height="12"><path d="M3 10l9-7 9 7" fill="none" stroke="#596570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dh"><h2 id="deskh">タップで貼る</h2><span id="sort" role="group" aria-label="並び替え" hidden><button type="button" class="lk" data-s="2">50音順</button><button type="button" class="lk" data-s="1">色毎</button></span><button type="button" class="lk" id="emode">編集</button><button type="button" class="lk" id="new"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M8 2v12M2 8h12" stroke="#2d5d8c" stroke-width="3" stroke-linecap="round"/></svg>新しいふせん</button></div><div id="fdotsd"></div><div id="pool"></div><div id="selbar" hidden></div></section>
-<div id="pq" hidden><button type="button" id="pqy"></button></div>
+<div id="pq" hidden></div>
 </div>
 </main>
 <div id="set" hidden><div class="sin"><div><button type="button" class="bk" id="setx">◀ 手帳にもどる</button><h1>設定</h1></div>
@@ -225,7 +227,7 @@ $('ttl').textContent=k===tk?'今日やること':mdw(k);$('cnt').replaceChildren
 $('start').hidden=!pick||ed;$('start').disabled=!d.items.length;
 $('eend').hidden=!ed;if(ed)$('eend').textContent=md(editDay)+(editPhase==0&&editDay<tk?'のふせん選びを終わる':'の編集を終わる');
 $('hint').hidden=pick||pv||!d.items.length;$('hint').innerHTML=S.intro?'ふせんを タップして、はがしてみよう':(ed?'完了したふせんを、タップではがしてね':'終わったら、タップではがしてね')+'<br>間違えたら、もう一度タップで貼り直せるよ';
-$('pq').hidden=pick||!!S.intro;$('app').classList.toggle('itr',!!S.intro);$('pqy').textContent=pv?'この日のふせんを編集':ed?'選び直す':'ふせんを選び直す';$('pqy').setAttribute('aria-label',pv?'この日のふせんを編集':'ふせんを選び直す');{const h=ed&&!pick?$('pq'):document.querySelector('.pg');if($('eend').parentNode!==h)h.append($('eend'))}
+$('pq').hidden=!ed||pick||!!S.intro;$('pqy').hidden=pick||!!S.intro;$('app').classList.toggle('itr',!!S.intro);$('pqy').textContent=pv?'編集':'選び直す';$('pqy').setAttribute('aria-label',pv?'この日のふせんを編集':'ふせんを選び直す');{const h=ed&&!pick?$('pq'):document.querySelector('.pg');if($('eend').parentNode!==h)h.append($('eend'))}
 $('desk').hidden=!pick;look();drawPool(d);
 const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7+7*wk);
 const sun=new Date(mon);sun.setDate(mon.getDate()+6);$('wlab').hidden=!wk;$('wlab').textContent=mon.getFullYear()+'年'+(mon.getMonth()+1)+'月'+(mon.getMonth()!==sun.getMonth()?'〜'+(sun.getMonth()+1)+'月':'');$('wnext').disabled=wk>=0;
