@@ -176,6 +176,8 @@ dialog{border:0;border-radius:18px;background:var(--paper);color:var(--ink);padd
 #app.ed #desk.fold #fold span{display:inline}
 #app.ed #desk.fold #fold svg{rotate:180deg}
 }
+/* スマホ：色と並び替え → ＋と えんぴつ → ふせん */
+@media(max-width:759px){#desk #frow{order:1}#desk .dh{order:2;position:static;padding-top:0;padding-bottom:6px}#desk #penh,#desk #pool,#desk #selbar{order:3}#desk #pool{padding-bottom:calc(12px + var(--sb))}#app.ed #desk #pool{padding-bottom:8px}}
 </style></head><body>
 <main id="app">
 <div class="room" id="room"></div>
