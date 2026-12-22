@@ -1,1 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ef"/><stop offset="1" stop-color="#dff1f6"/></linearGradient></defs><rect width="512" height="512" fill="url(#g)"/><circle cx="384" cy="132" r="58" fill="#ffd35c"/><g fill="#ffd35c" opacity=".55"><circle cx="384" cy="132" r="80"/></g><path d="M0 360Q130 300 256 340T512 320V512H0z" fill="#8fc79a"/><path d="M0 410Q150 370 300 400T512 390V512H0z" fill="#74b384"/><path d="M190 400c40-6 90-6 130 0" stroke="#eadfc6" stroke-width="26" fill="none" stroke-linecap="round"/><rect x="176" y="250" width="160" height="128" rx="10" fill="#fffaf0"/><path d="M152 262L256 168l104 94z" fill="#d9483b" stroke="#d9483b" stroke-width="18" stroke-linejoin="round"/><rect x="236" y="306" width="40" height="72" rx="8" fill="#a8683f"/><rect x="194" y="282" width="32" height="32" rx="5" fill="#8ecbea"/><rect x="286" y="282" width="32" height="32" rx="5" fill="#8ecbea"/><path d="M96 150q16-22 40-14 12-20 36-14 22 2 26 26 18 4 16 22H84q-6-16 12-20z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc6ee"/><stop offset="1" stop-color="#e4f5f8"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e9dc"/><stop offset="1" stop-color="#c3dccb"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a8aa8"/><stop offset="1" stop-color="#47768f"/></linearGradient>
+<clipPath id="win"><path d="M136 312V190C136 138 188 106 256 106S376 138 376 190V312z"/></clipPath>
+<pattern id="st" width="96" height="512" patternUnits="userSpaceOnUse"><rect width="96" height="512" fill="url(#wall)"/><rect x="40" width="16" height="512" fill="#b9d4c2" opacity=".7"/></pattern>
+<radialGradient id="glow" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#st)"/>
+<rect width="512" height="512" fill="url(#glow)"/>
+<g transform="translate(256 300) scale(1.08) translate(-256 -300)">
+<path d="M36 560V214C36 96 136 22 256 22S476 96 476 214V560z" fill="#7d5333"/>
+<path d="M48 560V214C48 104 142 34 256 34S464 104 464 214V560z" fill="#8a603d"/>
+<!-- ドア本体 -->
+<path d="M78 560V216C78 126 154 66 256 66S434 126 434 216V560z" fill="url(#door)"/>
+<path d="M92 560V218C92 136 160 80 256 80S420 136 420 218V560z" fill="none" stroke="#6b9bb8" stroke-width="4" opacity=".55"/>
+<!-- 窓の外の景色 -->
+<g clip-path="url(#win)">
+<rect x="130" y="100" width="252" height="220" fill="url(#sky)"/>
+<circle cx="340" cy="150" r="34" fill="#ffe27a" opacity=".45"/><circle cx="340" cy="150" r="21" fill="#ffd35c"/>
+<g fill="#fff" opacity=".95"><ellipse cx="200" cy="158" rx="28" ry="10"/><ellipse cx="218" cy="150" rx="18" ry="10"/></g>
+<path d="M130 236Q196 204 262 226T382 214V320H130z" fill="#bcdcc9"/>
+<path d="M130 262Q206 226 288 250T382 240V320H130z" fill="#b7da8c"/>
+<path d="M130 292Q214 256 300 278T382 268V320H130z" fill="#8ec672"/>
+<path d="M130 304Q200 284 270 296T382 290V320H130z" fill="#79b863"/>
+<path d="M214 320Q226 292 262 278Q292 268 318 264" stroke="#f1e6c8" stroke-width="15" fill="none" stroke-linecap="round" opacity=".95"/>
+<g><rect x="177" y="236" width="5" height="14" fill="#7a5a3a"/><circle cx="179" cy="228" r="14" fill="#5f9f6a"/><circle cx="173" cy="233" r="9" fill="#6fb079"/></g>
+
+<g transform="translate(298 296) rotate(-18) scale(1.35)">
+<path d="M-31 -8L-26 -38L-6 -22z" fill="#2b2b33"/><path d="M-26 -14L-24 -31L-12 -22z" fill="#f2a6b0"/>
+<path d="M31 -8L26 -38L6 -22z" fill="#2b2b33"/><path d="M26 -14L24 -31L12 -22z" fill="#f2a6b0"/>
+<ellipse cx="0" cy="0" rx="33" ry="27" fill="#2b2b33"/>
+<ellipse cx="-13" cy="-3" rx="9" ry="9.5" fill="#f4d34a"/><ellipse cx="13" cy="-3" rx="9" ry="9.5" fill="#f4d34a"/>
+<ellipse cx="-13" cy="-3" rx="3.4" ry="7.5" fill="#1a1a1f"/><ellipse cx="13" cy="-3" rx="3.4" ry="7.5" fill="#1a1a1f"/>
+<circle cx="-10.5" cy="-7" r="2.2" fill="#fff"/><circle cx="15.5" cy="-7" r="2.2" fill="#fff"/>
+<path d="M-4 9h8l-4 5z" fill="#f2a6b0"/>
+<path d="M-36 6l-16-3M-36 12l-16 3M36 6l16-3M36 12l16 3" stroke="#6b6b78" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g transform="translate(344 266) rotate(6)">
+<rect x="-12" y="0" width="24" height="70" rx="12" fill="#2b2b33"/>
+<ellipse cx="0" cy="-4" rx="19" ry="17" fill="#2b2b33"/>
+<ellipse cx="0" cy="0" rx="10" ry="8.5" fill="#f2a6b0"/>
+<circle cx="-13" cy="-14" r="4.2" fill="#f2a6b0"/><circle cx="-5" cy="-20" r="4.4" fill="#f2a6b0"/><circle cx="5" cy="-20" r="4.4" fill="#f2a6b0"/><circle cx="13" cy="-14" r="4.2" fill="#f2a6b0"/>
+</g>
+</g>
+<!-- 窓枠・格子 -->
+<path d="M136 312V190C136 138 188 106 256 106S376 138 376 190V312z" fill="none" stroke="#8a603d" stroke-width="14" stroke-linejoin="round"/>
+<path d="M256 106V312M136 210H376" stroke="#8a603d" stroke-width="9"/>
+<rect x="126" y="308" width="260" height="16" rx="6" fill="#7d5333"/>
+<!-- 下のパネル -->
+<rect x="136" y="352" width="240" height="190" rx="16" fill="#3f6b85"/>
+<rect x="150" y="366" width="212" height="162" rx="10" fill="none" stroke="#5f90ad" stroke-width="5" opacity=".7"/>
+<!-- ドアノブ -->
+<circle cx="398" cy="352" r="19" fill="#c99a2e"/><circle cx="398" cy="350" r="15" fill="#f4c94f"/><circle cx="393" cy="345" r="5" fill="#fff2b8" opacity=".8"/>
+</g></svg>
