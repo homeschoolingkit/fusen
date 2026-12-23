@@ -86,10 +86,12 @@ h1{margin:0;font:800 19px/1.15 var(--serif);letter-spacing:.02em;white-space:now
 .msg.on{opacity:1}
 .msg.bad{background:rgba(200,54,43,.92)}
 .msg.good{background:rgba(46,140,90,.92)}
+.nkb{flex:none;padding:8px 12px;border-radius:999px;background:#fff8e1;border:1.5px solid #c99a2e;color:#6b4d12;font-weight:800;font-size:13px;white-space:nowrap}.nkb[hidden]{display:none}.sheet .nkb{display:block;margin:0 auto 10px}
 .pctl{display:flex;gap:8px;padding-top:8px}
 .pctl button{flex:1;padding:12px 6px;border-radius:999px;background:rgba(255,255,255,.92);border:1.5px solid var(--line);font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(80,50,30,.15)}
 .pctl button:active{transform:translateY(2px)}
-@media (orientation:landscape) and (max-height:560px){
+@media (max-height:640px) and (max-width:599px){.pinfo{min-height:0;padding:0 4px}#prompt{zoom:.78}.stage{margin-top:34px}.pctl{padding-top:6px}.pctl button{padding-top:6px;padding-bottom:6px}.ptop{margin-bottom:0}}
+@media (orientation:landscape) and (max-height:560px) and (min-width:600px){
   .pmain{flex-direction:row;gap:10px}
   .pinfo{flex-direction:column;width:210px;flex:none;justify-content:center}
   .pctl{flex-direction:column;width:130px;flex:none;justify-content:center;gap:10px}
@@ -147,7 +149,7 @@ h1{margin:0;font:800 19px/1.15 var(--serif);letter-spacing:.02em;white-space:now
   <section id="play" class="screen hidden">
     <div class="ptop"><button id="p-back" class="icon" aria-label="もどる">←</button><div class="pips" id="pips"></div><div class="pcount" id="pcount"></div></div>
     <div class="pmain">
-      <div class="pinfo"><div class="promptwrap" id="prompt"></div><button id="p-say" class="icon" aria-label="よみあげ">🔊</button></div>
+      <div class="pinfo"><div class="promptwrap" id="prompt"></div><button id="p-say" class="icon" aria-label="よみあげ">🔊</button><button id="p-nk" class="nkb" hidden>なりたち</button></div>
       <div class="stage" id="stage"><canvas id="cv"></canvas><div class="msg" id="msg"></div></div>
       <div class="pctl"><button id="p-demo">▶ おてほん</button><button id="p-undo">↶ やりなおし</button><button id="p-hint">💡 ヒント</button></div>
     </div>
@@ -329,10 +331,10 @@ let msgTimer=0;
 function say(t,kind,ms){const m=$('#msg');m.textContent=t;m.className='msg on '+(kind||'');clearTimeout(msgTimer);msgTimer=setTimeout(()=>m.classList.remove('on'),ms||2600)}
 function banner(t){const b=$('#banner');b.textContent=t;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function toPx(p){return[p[0]*P.s+P.ox,p[1]*P.s+P.ox]}
-const LAND=matchMedia('(orientation:landscape) and (max-height:560px)');
+const LAND=matchMedia('(orientation:landscape) and (max-height:560px) and (min-width:600px)');
 function resizeCanvas(){
   const st=$('#stage');st.style.flex='';st.style.height='';
-  const size=Math.floor(clamp(Math.min(st.clientWidth,st.clientHeight),200,700));
+  const size=Math.floor(clamp(Math.min(st.clientWidth,st.clientHeight),130,700));
   if(!LAND.matches){st.style.flex='none';st.style.height=size+'px'}
   const dpr=Math.min(window.devicePixelRatio||1,3);
   cv.width=cv.height=Math.floor(size*dpr);cv.style.width=cv.style.height=size+'px';cx.setTransform(dpr,0,0,dpr,0,0);
@@ -477,6 +479,9 @@ function stageDone(){
   }
 }
 
+/* ---------- なりたち：おでかけの画面で 見せる（絵がある字だけ） ---------- */
+const NKJ='山川木日月火水口田目人大子女手耳足雨石竹貝虫犬夕土上下本中林森休男車魚鳥馬牛羊米門弓刀羽',hasNk=ch=>window.parent!==window&&NKJ.includes(ch),openNk=ch=>window.parent.postMessage({nk:ch},'*');
+$('#p-nk').onclick=()=>openNk(P.k.ch);
 /* ---------- ステージ進行 ---------- */
 const STAGE_NAME={1:'なぞる',2:'ヒントで',3:'おぼえて'};
 function updPips(allDone){
@@ -489,6 +494,7 @@ function promptHTML(k){const[w,r]=k.w;return `<div class="pw">${w.split(k.ch).jo
 function initStage(){
   P.acc=[];P.own=[];P.rev={};P.missStroke=0;P.combo=0;P.fx.length=0;P.compare=0;P.hintAnim=null;P.flash=null;P.wrong=null;P.ghostUntil=0;P.miss[P.stage]=0;if(P.stage===3)P.hint3=0;
   updPips();
+  $('#p-nk').hidden=P.stage===3||!hasNk(P.k.ch);/* おぼえて の時は 答えが見えるので かくす */
   const first=P.ses.stages[0]===P.stage;
   if(P.stage===1&&!P.ses.noDemo&&first){startDemo()}
   else{P.inputOn=true}
@@ -550,11 +556,13 @@ function showResult(r){
     <div class="stars" id="rstars">${'☆☆☆'}</div>
     <div class="rword">${hl}</div><div class="rread">${k.w[1]}<br>おん：${on}　くん：${kun}</div>
     <div class="earn"><span class="drop"></span>+${P.earnK} すみだま${r.rankUp?`<br>ランクアップ！ 「${r.rankUp}」`:''}${r.questDone?'<br>きょうの 3もん ぜんぶクリア！ ごほうび +30':''}</div>
+    ${hasNk(k.ch)?'<button class="nkb" id="r-nk">なりたちを 見る</button>':''}
     <div class="rbtn"><button class="btn soft" id="r-home">ホーム</button><button class="btn soft" id="r-again">もういちど</button><button class="btn" id="r-next">つぎへ</button></div>
   </div></div>`;
   const rc=$('#rcv'),d=Math.min(240,innerWidth*.64),dpr=Math.min(devicePixelRatio||1,3);rc.width=rc.height=Math.floor(d*dpr);const c=rc.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
   const ox=d*.06,s=d*.88/1024;paper(c,d,ox,d*.88);c.save();c.translate(ox,ox);c.scale(s,s);drawOwn(c,P.own,inkCol());c.restore();
   let n=0;const st=$('#rstars');const iv=setInterval(()=>{n++;st.innerHTML='<b>'+'★'.repeat(Math.min(n,r.stars))+'</b>'+'☆'.repeat(3-Math.min(n,r.stars));if(n<=r.stars)sfx('star');if(n>=3)clearInterval(iv)},320+0);
+  if($('#r-nk'))$('#r-nk').onclick=()=>openNk(k.ch);
   $('#r-home').onclick=()=>{closeOvl();goHome()};
   $('#r-again').onclick=()=>{closeOvl();startKanji()};
   $('#r-next').onclick=()=>{closeOvl();nextKanji()};
